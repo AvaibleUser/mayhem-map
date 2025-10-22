@@ -4,15 +4,15 @@ import {
   UnauthorizedException,
 } from "@/types/exception.model";
 import { Role } from "@/types/user.model";
-import { App } from "@/types/util.model";
+import { App, id as idSchema, Shape } from "@/types/util.model";
 import { zValidator } from "@hono/zod-validator";
 import { ErrorHandler, MiddlewareHandler, ValidationTargets } from "hono";
 import { HTTPException } from "hono/http-exception";
 import { jwt } from "hono/jwt";
-import { ZodType } from "zod";
+import * as z from "zod";
 
 export const authenticated: MiddlewareHandler<App> = jwt({
-  secret: jwtConfig.secret.publicKey,
+  secret: jwtConfig.publicKey,
   alg: jwtConfig.alg,
 });
 
@@ -30,10 +30,7 @@ export function exceptionHandler(): ErrorHandler<App> {
   return (err, c) => {
     console.error(err);
     let status = err instanceof HTTPException ? err.status : 500;
-    const response: any = {
-      message: err.message,
-      timestamp: Date.now(),
-    };
+    const response: any = { message: err.message, timestamp: Date.now() };
     if (
       err.cause &&
       "name" in (err.cause as any) &&
@@ -50,7 +47,7 @@ export function exceptionHandler(): ErrorHandler<App> {
   };
 }
 
-export const zv = <T extends ZodType, Target extends keyof ValidationTargets>(
+export const zv = <T extends z.ZodType, Target extends keyof ValidationTargets>(
   target: Target,
   schema: T
 ) =>
@@ -62,3 +59,12 @@ export const zv = <T extends ZodType, Target extends keyof ValidationTargets>(
       );
     }
   });
+
+export const param = <T extends z.ZodType>(schema: T) => zv("param", schema);
+
+export const id = <T extends Shape = { id: "oid" }>(idSpecs?: T) =>
+  param(idSchema(idSpecs ?? ({ id: "oid" } as unknown as T)));
+
+export const json = <T extends z.ZodType>(schema: T) => zv("json", schema);
+
+export const form = <T extends z.ZodType>(schema: T) => zv("form", schema);

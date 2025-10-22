@@ -1,7 +1,14 @@
 import { Role } from "@/types/user.model";
 import { JwtVariables } from "hono/jwt";
 import { JWTPayload } from "hono/utils/jwt/types";
+import { ObjectId } from "mongoose";
 import * as z from "zod";
+
+export type Enum<T> = T[keyof T];
+
+export function values<T extends object>(obj: T): Enum<T>[] {
+  return Object.values(obj);
+}
 
 export type Jwt = JWTPayload & {
   iss: string;
@@ -32,11 +39,22 @@ export interface PageModel<T> {
   };
 }
 
-export const idParam = z.object({ id: z.string().pipe(z.coerce.bigint()) });
+export type Shape = { [x: string]: "oid" | "number" };
 
-export const otherIdParam = <T extends string>(idName: T) =>
-  z.object({ [idName]: z.string().pipe(z.coerce.bigint()) });
+export const id = <T extends Shape>(idSpecs: T) =>
+  Object.entries(idSpecs).reduce(
+    (acc, [name, type]) =>
+      acc.extend({
+        [name]: type === "oid" ? z.custom<ObjectId>() : z.coerce.number(),
+      }),
+    z.object({})
+  ) as z.ZodObject<{
+    -readonly [P in keyof T]: T[P] extends "oid"
+      ? z.ZodCustom<ObjectId, string>
+      : z.ZodNumber;
+  }>;
 
-export const image = z.object({ image: z.instanceof(File) });
-
-export const song = z.object({ song: z.instanceof(File) });
+export const file = (filename: string, multiple: boolean = false) =>
+  z.object({
+    [filename]: multiple ? z.array(z.instanceof(File)) : z.instanceof(File),
+  });
