@@ -1,0 +1,80 @@
+@let disaster = $disaster();
+
+<article
+  class="card bg-base-300/60 shadow-xl hover:shadow-2xl transition-all duration-300 border border-base-300 h-full flex flex-col"
+>
+  <header class="px-6 pt-6 pb-4 border-b border-white/40">
+    <div class="flex justify-between items-start gap-2 mb-2">
+      <h2 class="card-title text-lg font-semibold text-base-content truncate flex-1">
+        {{ disaster.name || 'Desastre sin nombrar' }}
+      </h2>
+      <span
+        class="badge badge-lg badge-outline whitespace-nowrap"
+        [ngClass]="{
+          'badge-error animate-pulse': disaster.status === 'ACTIVE',
+          'badge-warning': disaster.status === 'MONITORING',
+          'badge-success': disaster.status === 'FINISHED'
+        }"
+      >
+        {{ disaster.status }}
+      </span>
+    </div>
+    <p class="text-sm text-base-content/70 line-clamp-2">{{ disaster.description }}</p>
+  </header>
+
+  <div class="card-body p-6 flex-grow">
+    <div class="flex items-center gap-3 text-sm mb-4">
+      <i-lucide [img]="getDisasterIcon(disaster.subtype)" size="24" class="text-base-content/60" />
+      <div>
+        <span class="font-medium text-base-content">{{ getSubtype(disaster.subtype) }}</span>
+        <span class="text-base-content/70"> • {{ getType(disaster.type) }}</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 text-sm mb-4">
+      <i-lucide [img]="MapPin" size="24" class="text-base-content/60 mt-0.5" />
+      <div>
+        <p class="text-base-content font-medium">
+          {{ disaster.location?.city || disaster.location?.region || 'Por confirmar' }}
+        </p>
+        <p class="text-base-content/70">{{ disaster.location?.country || 'Por confirmar' }}</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 text-sm mb-6">
+      <i-lucide [img]="Calendar" size="24" class="text-base-content/60" />
+      <span class="text-base-content/70">{{ disaster.startDate | date : 'mediumDate' }}</span>
+      <span class="text-base-content/40 mx-1">•</span>
+      <span class="text-base-content/70" [class.text-error]="!disaster.endDate">
+        {{ disaster.endDate ? (disaster.endDate | date : 'mediumDate') : 'Al día de hoy' }}
+      </span>
+    </div>
+
+    <div class="bg-ctp-surface0/40 rounded-lg p-4">
+      <p class="text-xs font-semibold text-base-content/70 uppercase tracking-wide mb-3">
+        Afectados
+      </p>
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div>
+          <p class="text-2xl font-bold text-error">
+            {{ disaster.affectedPeople?.[0]?.dead || 'Pendiente' }}
+          </p>
+          <p class="text-xs text-base-content/70 mt-1">Fallecidos</p>
+        </div>
+        <div>
+          <p class="text-2xl font-bold text-warning">
+            {{ disaster.affectedPeople?.[0]?.injured || 'Pendiente' }}
+          </p>
+          <p class="text-xs text-base-content/70 mt-1">Lesionados</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="px-6 pb-6 border-t border-base-300">
+    <a [routerLink]="`/disasters/${disaster._id}`" class="btn btn-primary btn-block gap-2">
+      <span>Ver detalles y como ayudar</span>
+      <i-lucide [img]="Help" size="24" />
+    </a>
+  </footer>
+</article>

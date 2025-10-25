@@ -5,7 +5,7 @@ import {
   inject,
   OnDestroy,
   OnInit,
-  ViewChild,
+  viewChild,
   ViewContainerRef,
 } from '@angular/core';
 import { ModalStore } from '@shared/stores/modal-store';
@@ -21,22 +21,21 @@ export class Modal implements OnInit, OnDestroy {
 
   readonly Close = X;
 
-  @ViewChild('modal') modalRef!: ElementRef;
-  @ViewChild('closeButton') closeButtonRef!: ElementRef;
-
-  @ViewChild('content', { read: ViewContainerRef, static: true })
-  content!: ViewContainerRef;
+  modalRef = viewChild.required<ElementRef<HTMLDialogElement>>('modal');
+  closeButtonRef = viewChild.required<ElementRef<HTMLButtonElement>>('closeButton');
+  content = viewChild.required<ViewContainerRef>('content');
 
   ngOnInit() {
     this.modalStore.setModalCallback(
       async (loadComponent, bindings) => {
-        this.content.clear();
-        this.content.createComponent(await loadComponent(), { bindings });
-        this.modalRef.nativeElement.showModal();
+        this.content().clear();
+        this.content().createComponent(await loadComponent(), { bindings });
+        this.modalRef().nativeElement.showModal();
       },
-      () => {
-        this.content.clear();
-        this.closeButtonRef.nativeElement.click();
+      (callback) => {
+        this.content().clear();
+        this.closeButtonRef().nativeElement.click();
+        callback?.();
       }
     );
   }

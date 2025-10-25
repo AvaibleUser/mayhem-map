@@ -9,7 +9,7 @@ export type ModalOpener<Component> = (
   inputs?: ComponentInputs
 ) => Promise<void>;
 
-export type ModalCloser = () => void;
+export type ModalCloser = (callback?: () => void) => void;
 
 export interface ModalState<Component> {
   openModalCallback?: ModalOpener<Component>;

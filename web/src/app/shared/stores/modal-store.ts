@@ -28,8 +28,8 @@ export const ModalStore = signalStore(
       store.openModalCallback?.()?.(loadComponent, inputs);
     },
 
-    closeModal() {
-      store.closeModalCallback?.()?.();
+    closeModal(callback?: ModalCloser) {
+      store.closeModalCallback?.()?.(callback);
     },
   }))
 );
