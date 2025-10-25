@@ -29,14 +29,12 @@ export const pageable = z.object({
 
 export type Pageable = z.infer<typeof pageable>;
 
-export interface PageModel<T> {
+export interface Paged<T> {
   content: T[];
-  page: {
-    size: number;
-    number: number;
-    totalElements: number;
-    totalPages: number;
-  };
+  size: number;
+  number: number;
+  totalElements: number;
+  totalPages: number;
 }
 
 export type Shape = { [x: string]: "oid" | "number" };

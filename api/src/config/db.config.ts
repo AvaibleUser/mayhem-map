@@ -6,7 +6,7 @@ if (!mongoUri) {
 }
 
 mongoose
-  .connect(mongoUri, { autoIndex: true })
+  .connect(mongoUri, { autoIndex: true, ignoreUndefined: true })
   .then(() => {
     console.log("Conectado a la base de datos");
   })

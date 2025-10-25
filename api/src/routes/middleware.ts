@@ -60,6 +60,8 @@ export const zv = <T extends z.ZodType, Target extends keyof ValidationTargets>(
     }
   });
 
+export const query = <T extends z.ZodType>(schema: T) => zv("query", schema);
+
 export const param = <T extends z.ZodType>(schema: T) => zv("param", schema);
 
 export const id = <T extends Shape = { id: "oid" }>(idSpecs?: T) =>

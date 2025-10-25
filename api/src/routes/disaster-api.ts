@@ -1,17 +1,19 @@
 import { disasterController } from "@/controllers/disaster.controller";
-import { id, json } from "@/routes/middleware";
+import { id, json, query } from "@/routes/middleware";
 import {
   addAffectedPeople,
   addDisaster,
   addLocation,
+  filter as disasterFilter,
 } from "@/types/disaster.model";
 import { App } from "@/types/util.model";
 import { Hono } from "hono";
 
 export const disasterApi = new Hono<App>().basePath("/disasters");
 
-disasterApi.get("/", async (c) => {
-  const disasters = await disasterController.findAll();
+disasterApi.get("/", query(disasterFilter), async (c) => {
+  const filter = c.req.valid("query");
+  const disasters = await disasterController.findAll(filter);
   return c.json(disasters);
 });
 
@@ -47,11 +49,7 @@ disasterApi.patch("/:id/location", id(), json(addLocation), async (c) => {
   const user = "68f8624745a7d6b0581e2cae";
   const { id } = c.req.valid("param");
   const location = c.req.valid("json");
-  const disaster = await disasterController.upsertLocation(
-    id,
-    location,
-    user
-  );
+  const disaster = await disasterController.upsertLocation(id, location, user);
   return c.json(disaster);
 });
 
@@ -89,10 +87,7 @@ affectedPeopleApi.delete(
   id({ id: "oid", index: "number" }),
   async (c) => {
     const { id, index } = c.req.valid("param");
-    const disaster = await disasterController.removeAffectedPeople(
-      id,
-      index
-    );
+    const disaster = await disasterController.removeAffectedPeople(id, index);
     return c.json(disaster);
   }
 );

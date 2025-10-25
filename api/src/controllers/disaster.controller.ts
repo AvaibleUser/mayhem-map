@@ -4,28 +4,31 @@ import {
   AddDisaster,
   AddLocation,
   Disaster,
+  Filter as DisasterFilter,
   DisasterProjection,
-  Status as DisasterStatus,
-  Subtype as DisasterSubtype,
-  Type as DisasterType,
 } from "@/types/disaster.model";
 import { NotFoundException } from "@/types/exception.model";
+import { Paged } from "@/types/util.model";
 import { ObjectId } from "mongoose";
 
-export type Filter = {
-  type?: DisasterType;
-  subtype?: DisasterSubtype;
-  status?: DisasterStatus;
-};
-
 export const disasterController = {
-  findAll: async (filter: Filter = {}): Promise<DisasterProjection[]> => {
-    const disasters = await disasterRepo.find(filter, {
-      details: 0,
-      affectedPeople: { $slice: -1 },
-      images: { $slice: -3 },
-    });
-    return disasters.map((disaster) => disaster.toObject());
+  findAll: async (
+    filter: DisasterFilter
+  ): Promise<Paged<DisasterProjection>> => {
+    const disasters = await disasterRepo.find(
+      { type: filter.type, subtype: filter.subtype, status: filter.status },
+      { details: 0, affectedPeople: { $slice: -1 }, images: { $slice: -3 } }
+    );
+    const elements = disasters.length;
+    return {
+      content: disasters
+        .map((disaster) => disaster.toObject())
+        .slice(filter.page * filter.size, (filter.page + 1) * filter.size),
+      size: filter.size,
+      number: filter.page,
+      totalElements: elements,
+      totalPages: Math.ceil(elements / filter.size),
+    };
   },
 
   find: async (id: ObjectId): Promise<Disaster> => {

@@ -1,4 +1,4 @@
-import { Enum, values } from "@/types/util.model";
+import { Enum, pageable, values } from "@/types/util.model";
 import { ObjectId } from "mongoose";
 import * as z from "zod";
 
@@ -198,6 +198,14 @@ export type Famine = HumanDisaster<
     potentialCauses: string[];
   }
 >;
+
+export const filter = pageable.extend({
+  type: z.enum(values(types)).optional(),
+  subtype: z.enum(values(subtypes)).optional(),
+  status: z.enum(values(status)).optional(),
+});
+
+export type Filter = z.infer<typeof filter>;
 
 export type DisasterProjection = Omit<Disaster, "details">;
 
