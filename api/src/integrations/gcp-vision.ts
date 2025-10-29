@@ -1,0 +1,58 @@
+import { Subtype } from "@/types/disaster.model";
+import { PreconditionFailedException } from "@/types/exception.model";
+import { ImageAnnotatorClient } from "@google-cloud/vision";
+
+const keywords: Record<Subtype, string[]> = {
+  EARTHQUAKE: [
+    "building",
+    "collapse",
+    "rubble",
+    "earthquake",
+    "destruction",
+    "debris",
+  ],
+  FLOOD: ["flood", "water", "river", "rain", "storm", "flooded"],
+  FOREST_FIRE: ["fire", "flame", "smoke", "forest", "burning", "wildfire"],
+  WAR: [
+    "military",
+    "soldier",
+    "tank",
+    "gun",
+    "weapon",
+    "explosion",
+    "conflict",
+  ],
+  GENOCIDE: ["crowd", "protest", "violence", "demonstration", "conflict"],
+  HUMAN_RIGHTS_VIOLATION: ["violence", "crime", "terrorism", "attack"],
+  FAMINE: ["malnutrition", "poverty", "hunger", "thin", "emaciated"],
+};
+
+const client = new ImageAnnotatorClient({
+  projectId: process.env.GCP_PROJECT_ID,
+  keyFilename: process.env.GCV_KEY_FILENAME,
+});
+
+export async function detectImage<T extends ArrayBufferLike>(
+  image: Buffer<T>,
+  subtype: Subtype
+) {
+  const [safeResult] = await client.safeSearchDetection(image);
+  const sensible =
+    Object.values(safeResult.safeSearchAnnotation!).reduce(
+      (acc, safety, _, arr) => (acc += safety / arr.length),
+      0
+    ) >= 0.5;
+
+  const [labelResult] = await client.labelDetection(image);
+  const labels = labelResult
+    .labelAnnotations!.filter((label) => label.score! >= 0.5)
+    .map((label) => label.description?.toLocaleLowerCase()!);
+
+  if (!labels.some((label) => keywords[subtype].includes(label))) {
+    throw new PreconditionFailedException(
+      "La imagen no coincide con el desastre"
+    );
+  }
+
+  return { sensible, labels };
+}

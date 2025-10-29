@@ -1,13 +1,52 @@
 import { disasterController } from "@/controllers/disaster.controller";
-import { id, json, query } from "@/routes/middleware";
+import { form, id, json, query } from "@/routes/middleware";
 import {
   addAffectedPeople,
   addDisaster,
+  addImage,
   addLocation,
   filter as disasterFilter,
 } from "@/types/disaster.model";
 import { App } from "@/types/util.model";
 import { Hono } from "hono";
+
+const affectedPeopleApi = new Hono<App>().basePath("/:id/affected-people");
+
+affectedPeopleApi.post("/", id(), json(addAffectedPeople), async (c) => {
+  const { id } = c.req.valid("param");
+  const affectedPeople = c.req.valid("json");
+  const disaster = await disasterController.addAffectedPeople(
+    id,
+    affectedPeople
+  );
+  return c.json(disaster);
+});
+
+affectedPeopleApi.put(
+  "/:index",
+  id({ id: "oid", index: "number" }),
+  json(addAffectedPeople),
+  async (c) => {
+    const { id, index } = c.req.valid("param");
+    const affectedPeople = c.req.valid("json");
+    const disaster = await disasterController.updateAffectedPeople(
+      id,
+      index,
+      affectedPeople
+    );
+    return c.json(disaster);
+  }
+);
+
+affectedPeopleApi.delete(
+  "/:index",
+  id({ id: "oid", index: "number" }),
+  async (c) => {
+    const { id, index } = c.req.valid("param");
+    const disaster = await disasterController.removeAffectedPeople(id, index);
+    return c.json(disaster);
+  }
+);
 
 export const disasterApi = new Hono<App>().basePath("/disasters");
 
@@ -53,41 +92,21 @@ disasterApi.patch("/:id/location", id(), json(addLocation), async (c) => {
   return c.json(disaster);
 });
 
-const affectedPeopleApi = new Hono<App>().basePath("/:id/affected-people");
-disasterApi.route("/", affectedPeopleApi);
-
-affectedPeopleApi.post("/", id(), json(addAffectedPeople), async (c) => {
+disasterApi.patch("/:id/images", id(), form(addImage), async (c) => {
   const { id } = c.req.valid("param");
-  const affectedPeople = c.req.valid("json");
-  const disaster = await disasterController.addAffectedPeople(
-    id,
-    affectedPeople
-  );
+  const image = c.req.valid("form");
+  const disaster = await disasterController.addImage(id, image);
   return c.json(disaster);
 });
 
-affectedPeopleApi.put(
-  "/:index",
+disasterApi.delete(
+  "/:id/images/:index",
   id({ id: "oid", index: "number" }),
-  json(addAffectedPeople),
   async (c) => {
     const { id, index } = c.req.valid("param");
-    const affectedPeople = c.req.valid("json");
-    const disaster = await disasterController.updateAffectedPeople(
-      id,
-      index,
-      affectedPeople
-    );
+    const disaster = await disasterController.removeImage(id, index);
     return c.json(disaster);
   }
 );
 
-affectedPeopleApi.delete(
-  "/:index",
-  id({ id: "oid", index: "number" }),
-  async (c) => {
-    const { id, index } = c.req.valid("param");
-    const disaster = await disasterController.removeAffectedPeople(id, index);
-    return c.json(disaster);
-  }
-);
+disasterApi.route("/", affectedPeopleApi);

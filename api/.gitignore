@@ -5,3 +5,4 @@ dist/
 
 *.env*
 **/private-key.pem
+resources/credentials

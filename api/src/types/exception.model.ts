@@ -25,6 +25,12 @@ export class ConflictException extends HTTPException {
   }
 }
 
+export class PreconditionFailedException extends HTTPException {
+  constructor(message: string) {
+    super(412, { message });
+  }
+}
+
 export class NotFoundException extends HTTPException {
   constructor(message: string) {
     super(404, { message });

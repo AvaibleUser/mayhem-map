@@ -1,7 +1,10 @@
+import { uploadFile } from "@/integrations/gcp-storage";
+import { detectImage } from "@/integrations/gcp-vision";
 import { disasterRepo } from "@/schemas/disaster.repo";
 import {
   AddAffectedPeople,
   AddDisaster,
+  AddImage,
   AddLocation,
   Disaster,
   Filter as DisasterFilter,
@@ -88,6 +91,45 @@ export const disasterController = {
     const updatedDisaster = await disasterRepo.findOneAndUpdate(
       { _id: id, status: { $ne: "FINISHED" } },
       { location: { ...location, updatedBy: user } },
+      { new: true }
+    );
+    if (!updatedDisaster) {
+      throw new NotFoundException(
+        "El desastre no se ha encontrado o ya ha finalizado"
+      );
+    }
+    return updatedDisaster.toObject() satisfies Disaster;
+  },
+
+  addImage: async (id: ObjectId, image: AddImage): Promise<Disaster> => {
+    const disaster = await disasterRepo.findById(id, { subtype: 1 });
+    if (!disaster) {
+      throw new NotFoundException("El desastre no se ha encontrado");
+    }
+    const buffer = Buffer.from(await image.file.arrayBuffer());
+
+    const { sensible, labels } = await detectImage(buffer, disaster.subtype);
+
+    const filename = crypto.randomUUID();
+    const url = await uploadFile(filename, image.file.type, buffer, "images");
+
+    const updatedDisaster = await disasterRepo.findOneAndUpdate(
+      { _id: id, status: { $ne: "FINISHED" } },
+      { $push: { images: { url, sensible, labels, caption: image.caption } } },
+      { new: true }
+    );
+    if (!updatedDisaster) {
+      throw new NotFoundException(
+        "El desastre no se ha encontrado o ya ha finalizado"
+      );
+    }
+    return updatedDisaster.toObject() satisfies Disaster;
+  },
+
+  removeImage: async (id: ObjectId, index: number): Promise<Disaster> => {
+    const updatedDisaster = await disasterRepo.findOneAndUpdate(
+      { _id: id, status: { $ne: "FINISHED" } },
+      { $pull: { images: { index } } },
       { new: true }
     );
     if (!updatedDisaster) {
