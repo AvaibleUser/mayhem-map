@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import {
-  ArrowRight,
   Calendar,
   Flame,
   HandFist,
@@ -16,7 +15,7 @@ import {
   Swords,
   TriangleAlert,
   Waves,
-  WheatOff,
+  WheatOff
 } from 'lucide-angular';
 
 @Component({
@@ -32,7 +31,7 @@ export class DisasterCard {
   readonly Calendar = Calendar;
   readonly Help = HeartHandshake;
 
-  getDisasterIcon(subtype: Subtype): any {
+  getDisasterIcon(subtype: Subtype): LucideIconData {
     const iconMap: Record<Subtype, LucideIconData> = {
       EARTHQUAKE: Mountain,
       FLOOD: Waves,

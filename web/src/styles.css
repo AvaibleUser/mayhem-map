@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import '@catppuccin/tailwindcss/mocha.css';
+@import 'leaflet/dist/leaflet.css';
 
 @plugin "daisyui" {
   themes: false;

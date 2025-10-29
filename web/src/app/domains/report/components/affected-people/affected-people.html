@@ -1,0 +1,41 @@
+<div class="bg-base-300/80 rounded-xl shadow-sm p-6 border border-white/40">
+  <h2 class="text-xl font-semibold text-base-content mb-4 flex items-center gap-2">
+    <i-lucide [img]="Users" size="28" class="text-error" />
+    Personas Afectadas
+  </h2>
+
+  @if (latestAffected; as latest) {
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="text-center p-3 bg-error/10 rounded-lg">
+      <p class="text-2xl font-bold text-error">{{ latest.dead || 0 }}</p>
+      <p class="text-xs text-base-content/70 mt-1">Fallecidos</p>
+    </div>
+
+    <div class="text-center p-3 bg-warning/10 rounded-lg">
+      <p class="text-2xl font-bold text-warning">{{ latest.injured || 0 }}</p>
+      <p class="text-xs text-base-content/70 mt-1">Heridos</p>
+    </div>
+
+    <div class="text-center p-3 bg-info/10 rounded-lg">
+      <p class="text-2xl font-bold text-info">{{ latest.displaced || 0 }}</p>
+      <p class="text-xs text-base-content/70 mt-1">Desplazados</p>
+    </div>
+
+    <div class="text-center p-3 bg-accent/10 rounded-lg">
+      <p class="text-2xl font-bold text-accent">{{ latest.missing || 0 }}</p>
+      <p class="text-xs text-base-content/70 mt-1">Desaparecidos</p>
+    </div>
+  </div>
+  } @else {
+  <div class="flex items-center justify-center my-4">
+    <p class="text-base-content/40 text-xl">Aun recopilando información...</p>
+  </div>
+  }
+
+  <div class="mt-2">
+    <p class="text-sm font-medium text-base-content/70 mb-2">Progresión a lo largo del tiempo:</p>
+    <div class="h-40 bg-base-200 rounded-lg flex items-center justify-center">
+      <p class="text-base-content/40">Gráfico de la historia de afectados...</p>
+    </div>
+  </div>
+</div>

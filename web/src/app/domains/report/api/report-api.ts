@@ -1,4 +1,4 @@
-import { GeneralDisaster } from '@/report/models/disaster.model';
+import { BaseDisaster, GeneralDisaster } from '@/report/models/disaster.model';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '@env/environment';
@@ -22,5 +22,9 @@ export class DisasterApi {
     return this.http.get<Page<GeneralDisaster>>(`${this.api}/disasters`, {
       params,
     });
+  }
+
+  getDisaster(id: string) {
+    return this.http.get<BaseDisaster>(`${this.api}/disasters/${id}`);
   }
 }

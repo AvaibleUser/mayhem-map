@@ -1,0 +1,50 @@
+@let images = $images();
+
+<div class="bg-base-300/80 rounded-xl shadow-sm p-6 border border-white/40 relative">
+  <h2 class="text-xl font-semibold text-base-content mb-4 flex items-center gap-2">
+    <i-lucide [img]="Image" size="28" class="text-success" />
+    Galería de Imágenes
+  </h2>
+
+  @if (images.length) {
+  <div class="carousel w-full h-80">
+    @for (image of images; track image.url; let i = $index) {
+    <div
+      class="carousel-item relative flex-col items-stretch justify-between size-full"
+    >
+      @if (image.sensible) {
+      <div class="absolute top-4 left-4 z-10">
+        <div
+          class="bg-warning/90 text-warning-content text-xs px-2 py-1 rounded-md flex items-center gap-1"
+        >
+          <i-lucide [img]="TriangleAlert" size="14" />
+          <span>Contenido sensible</span>
+        </div>
+      </div>
+      }
+
+      <figure class="rounded-lg h-full overflow-hidden">
+        <img [src]="image.url" [alt]="image.caption" class="w-full h-full object-cover" />
+      </figure>
+
+      <div class="mt-4 text-sm text-base-content/70 text-center">
+        {{ image.caption }}
+      </div>
+    </div>
+    }
+
+    <div class="absolute flex justify-between transform -translate-y-1/2 left-15 right-15 top-1/2">
+      <span class="bg-transparent rounded-full p-1 -rotate-90 border border-white/40">
+        <i-lucide [img]="Arrow" size="28" />
+      </span>
+      <span class="bg-transparent rounded-full p-1 rotate-90 border border-white/40">
+        <i-lucide [img]="Arrow" size="28" />
+      </span>
+    </div>
+  </div>
+  } @else {
+  <div class="h-40 flex items-center justify-center text-base-content/40">
+    <p>No hay imágenes disponibles.</p>
+  </div>
+  }
+</div>

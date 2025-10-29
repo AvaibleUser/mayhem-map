@@ -1,0 +1,70 @@
+@if (disaster) {
+<div class="bg-base-100 py-12">
+  <div class="container mx-auto xl:max-w-6xl 2xl:max-w-7xl">
+    <div class="flex justify-between items-center">
+      <h1 class="text-5xl font-bold font-serif mb-4">
+        {{ disaster.name || 'Desastre sin nombrar' }}
+      </h1>
+
+      <span
+        class="badge badge-lg"
+        [ngClass]="{
+          'badge-error animate-pulse': disaster.status === 'ACTIVE',
+          'badge-warning': disaster.status === 'MONITORING',
+          'badge-success': disaster.status === 'FINISHED'
+        }"
+      >
+        {{ disaster.status }}
+      </span>
+    </div>
+
+    <p class="text-xl text-base-content/70 mb-4">{{ disaster.description }}</p>
+
+    <div class="flex items-center justify-between gap-3 text-sm mb-8">
+      <div class="flex items-center gap-3 text-sm">
+        <i-lucide
+          [img]="getDisasterIcon(disaster.subtype)"
+          size="24"
+          class="text-base-content/60"
+        />
+        <div>
+          <span class="font-medium text-base-content">{{ getSubtype(disaster.subtype) }}</span>
+          <span class="text-base-content/70"> • {{ getType(disaster.type) }}</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 text-sm text-base-content/70 flex-wrap">
+        <div class="flex items-center gap-1">
+          <i-lucide [img]="Calendar" size="18" />
+          <span>Inicio: {{ disaster.startDate | date : 'mediumDate' }}</span>
+        </div>
+        @if (disaster.endDate) {
+        <div class="flex items-center gap-1">
+          <i-lucide [img]="Calendar" size="18" />
+          <span>Fin: {{ disaster.endDate | date : 'mediumDate' }}</span>
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <report-affected-people [affectedPeople]="disaster.affectedPeople || []" class="contents" />
+      <report-images-carousel [images]="disaster.images" class="contents" />
+      @if (disaster.location) {
+      <report-location [location]="disaster.location" class="contents" />
+      }
+    </div>
+
+    <ng-container
+      *ngComponentOutlet="
+        getDetailsComponent(disaster.subtype);
+        inputs: { details: disaster.details }
+      "
+    />
+  </div>
+</div>
+} @else {
+<div class="flex justify-center items-center h-64">
+  <span class="loading loading-spinner loading-lg text-primary"></span>
+</div>
+}

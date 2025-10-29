@@ -2,8 +2,12 @@ import { Routes } from '@angular/router';
 
 const pages: Routes = [
   {
-    path: '',
+    path: 'disasters',
     loadComponent: () => import('./pages/disasters/disasters').then((m) => m.Disasters),
+  },
+  {
+    path: 'disasters/:id',
+    loadComponent: () => import('./pages/detailed/detailed').then((m) => m.Detailed),
   },
 ];
 

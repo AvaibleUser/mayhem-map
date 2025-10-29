@@ -1,0 +1,116 @@
+import { DisasterApi } from '@/report/api/report-api';
+import { AffectedPeople } from '@/report/components/affected-people/affected-people';
+import { Earthquake } from '@/report/components/detailed/earthquake/earthquake';
+import { Flood } from '@/report/components/detailed/flood/flood';
+import { ForestFire } from '@/report/components/detailed/forest-fire/forest-fire';
+import { ImagesCarousel } from '@/report/components/images-carousel/images-carousel';
+import { Location } from '@/report/components/location/location';
+import { BaseDisaster, Subtype, Type } from '@/report/models/disaster.model';
+import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, effect, inject, input } from '@angular/core';
+import { Router } from '@angular/router';
+import { AlertStore } from '@shared/stores/alert-store';
+import {
+  Calendar,
+  Flame,
+  HandFist,
+  HeartHandshake,
+  LucideAngularModule,
+  LucideIconData,
+  Mountain,
+  Skull,
+  Swords,
+  TriangleAlert,
+  Waves,
+  WheatOff,
+} from 'lucide-angular';
+
+@Component({
+  selector: 'report-detailed',
+  imports: [CommonModule, LucideAngularModule, Location, AffectedPeople, ImagesCarousel],
+  templateUrl: './detailed.html',
+  styles: ``,
+})
+export class Detailed {
+  private readonly disasterApi = inject(DisasterApi);
+  private readonly alertStore = inject(AlertStore);
+  private readonly router = inject(Router);
+
+  readonly id = input.required<string>();
+
+  readonly Calendar = Calendar;
+  readonly Help = HeartHandshake;
+
+  disaster?: BaseDisaster;
+
+  constructor() {
+    effect(() => {
+      this.disasterApi.getDisaster(this.id()).subscribe({
+        next: (disaster) => {
+          this.disaster = disaster;
+        },
+        error: (error: HttpErrorResponse) => {
+          console.error(error);
+          this.alertStore.addAlert({
+            type: 'error',
+            message: 'Error al obtener el desastre',
+          });
+          this.router.navigate(['/disasters']);
+        },
+      });
+    });
+  }
+
+  getDisasterIcon(subtype: Subtype): LucideIconData {
+    const iconMap: Record<Subtype, LucideIconData> = {
+      EARTHQUAKE: Mountain,
+      FLOOD: Waves,
+      FOREST_FIRE: Flame,
+      WAR: Swords,
+      GENOCIDE: Skull,
+      HUMAN_RIGHTS_VIOLATION: HandFist,
+      FAMINE: WheatOff,
+    };
+    return iconMap[subtype] || TriangleAlert;
+  }
+
+  getType(type: Type): string {
+    switch (type) {
+      case 'NATURAL':
+        return 'Desastre natural';
+      case 'HUMAN':
+        return 'Desastre humano';
+      default:
+        return 'Desastre indeterminado';
+    }
+  }
+
+  getSubtype(subtype: Subtype): string {
+    switch (subtype) {
+      case 'FLOOD':
+        return 'Inundación';
+      case 'EARTHQUAKE':
+        return 'Terremoto';
+      case 'FOREST_FIRE':
+        return 'Incendio forestal';
+      case 'WAR':
+        return 'Guerra';
+      case 'GENOCIDE':
+        return 'Genocidio';
+      case 'HUMAN_RIGHTS_VIOLATION':
+        return 'Violación de derechos humanos';
+      case 'FAMINE':
+        return 'Hambruna';
+      default:
+        return 'Desastre';
+    }
+  }
+
+  getDetailsComponent(subtype: Subtype) {
+    switch (subtype) {
+      default:
+        throw new Error('Desastre no soportado');
+    }
+  }
+}
