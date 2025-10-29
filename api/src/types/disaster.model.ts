@@ -72,9 +72,8 @@ export interface Disaster<
   images: {
     caption: string;
     url: string;
-    verified: boolean;
+    sensible: boolean;
     labels: string[];
-    contextMatch: number;
   }[];
   createdBy: ObjectId;
   createdAt: Date;
@@ -125,7 +124,7 @@ export type ForestFire = NaturalDisaster<
     affectedArea: number;
     cause: Cause;
     levelOfSpread: number;
-    resourcesDeployed: string;
+    resourcesDeployed: string[];
     weatherConditions: {
       temperature: number;
       humidity: number;
@@ -227,6 +226,13 @@ export const addLocation = z.object({
 
 export type AddLocation = z.infer<typeof addLocation>;
 
+export const addImage = z.object({
+  caption: z.string(),
+  file: z.instanceof(File),
+});
+
+export type AddImage = z.infer<typeof addImage>;
+
 export const addAffectedPeople = z.object({
   dead: z.number().optional(),
   injured: z.number().optional(),
@@ -280,7 +286,7 @@ export const addDisaster = z.discriminatedUnion("type", [
         affectedArea: z.number(),
         cause: z.enum(values(causes)).default("UNDETERMINED"),
         levelOfSpread: z.number(),
-        resourcesDeployed: z.string(),
+        resourcesDeployed: z.array(z.string()),
         weatherConditions: z.object({
           temperature: z.number(),
           humidity: z.number(),

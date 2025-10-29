@@ -41,7 +41,7 @@ export const status = {
 
 export type Status = Enum<typeof status>;
 
-interface BaseDisaster<T extends Type = Type, ST extends Subtype = Subtype, D = unknown> {
+export interface BaseDisaster<T extends Type = Type, ST extends Subtype = Subtype, D = unknown> {
   _id: string;
   name?: string;
   type: T;
@@ -66,9 +66,8 @@ interface BaseDisaster<T extends Type = Type, ST extends Subtype = Subtype, D = 
   images: {
     caption: string;
     url: string;
-    verified: boolean;
+    sensible: boolean;
     labels: string[];
-    contextMatch: number;
   }[];
   createdBy: string;
   createdAt: Date;
@@ -119,7 +118,7 @@ export type ForestFire = NaturalDisaster<
     affectedArea: number;
     cause: Cause;
     levelOfSpread: number;
-    resourcesDeployed: string;
+    resourcesDeployed: string[];
     weatherConditions: {
       temperature: number;
       humidity: number;
@@ -195,7 +194,7 @@ export type Famine = HumanDisaster<
 >;
 
 export type GeneralDisaster = Omit<BaseDisaster, 'details' | 'affectedPeople'> & {
-  affectedPeople?: [AddAffectedPeople];
+  affectedPeople?: [Required<BaseDisaster>['affectedPeople'][0]];
 };
 
 export type Disaster =

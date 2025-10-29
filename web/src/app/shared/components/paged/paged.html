@@ -1,13 +1,15 @@
-<div class="py-12 px-4 flex flex-col justify-evenly md:flex-row gap-4">
+<div class="pt-4 pb-12 px-4 flex flex-col justify-evenly md:flex-row gap-4">
   <div
     class="md:max-w-6xl xl:max-w-full xl:px-12 mx-auto grid grid-cols-1 gap-8 lg:grid-cols-2 2xl:grid-cols-3 w-full"
   >
     @if (!page || !page.content.length) {
-    <div class="text-center text-accent h-full flex items-center lg:col-span-2 xl:col-span-3">
-      <p class="text-5xl">No hay desastres publicados</p>
+    <div
+      class="text-center text-accent h-full w-fit mx-auto flex items-center lg:col-span-2 2xl:col-span-3"
+    >
+      <p class="text-5xl">{{ noContent() }}</p>
     </div>
     } @else { @for (item of page.content; track item._id) {
-    <ng-container *ngComponentOutlet="card(); inputs: { data: item }" />
+    <ng-container *ngComponentOutlet="card(); inputs: { data: item }" class="contents" />
     }
 
     <div class="flex justify-center items-center gap-2 mt-auto lg:col-span-2 xl:col-span-3">

@@ -1,15 +1,14 @@
 import { Routes } from '@angular/router';
+import { TriangleAlert } from 'lucide-angular';
+
+const data = {
+  baseUrl: '/disasters',
+  sidebarItems: [{ name: 'Desastres', icon: TriangleAlert, path: '/disasters' }],
+};
 
 const modules: Routes = [
-  {
-    path: '',
-    loadChildren: () => import('@/report/report.routes').then((m) => m.routes),
-  },
-  {
-    path: 'visitor',
-    redirectTo: '',
-    pathMatch: 'full',
-  },
+  { data, path: '', loadChildren: () => import('@/report/report.routes').then((m) => m.routes) },
+  { path: 'visitor', redirectTo: '/disasters', pathMatch: 'full' },
 ];
 
 export const routes: Routes = [
@@ -19,9 +18,5 @@ export const routes: Routes = [
     children: modules,
     loadComponent: () => import('@shared/layout/base/base').then((m) => m.Base),
   },
-  {
-    path: '**',
-    redirectTo: 'auth',
-    pathMatch: 'full',
-  },
+  { path: '**', redirectTo: 'auth', pathMatch: 'full' },
 ];

@@ -39,16 +39,7 @@ const disasterSchema = new Schema<Disaster & Document<ObjectId>>(
         displaced: { type: Number, default: 0 },
         missing: { type: Number, default: 0 },
         total: { type: Number, default: 0 },
-        percentage: {
-          type: Number,
-          default: function () {
-            const last = this.affectedPeople[this.affectedPeople.length - 2];
-            return (
-              (last.dead + last.injured + last.displaced + last.missing) /
-              last.total
-            );
-          },
-        },
+        percentage: { type: Number, default: 0 },
         updatedAt: { type: Date, default: Date.now },
         updatedBy: { type: Schema.Types.ObjectId, ref: "users" },
         description: String,
@@ -58,9 +49,8 @@ const disasterSchema = new Schema<Disaster & Document<ObjectId>>(
       {
         caption: String,
         url: String,
-        verified: { type: Boolean, default: false },
+        sensible: { type: Boolean, default: false },
         labels: [String],
-        contextMatch: Number,
       },
     ],
     status: { type: String, enum: values(status), default: "ACTIVE" },
@@ -118,7 +108,7 @@ export const forestFireRepo = disasterRepo.discriminator<
     details: {
       affectedArea: Number,
       levelOfSpread: Number,
-      resourcesDeployed: String,
+      resourcesDeployed: [String],
       cause: { type: String, enum: values(causes) },
       weatherConditions: {
         temperature: Number,

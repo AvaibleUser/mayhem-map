@@ -15,10 +15,15 @@ export const disasterController = {
   findAll: async (
     filter: DisasterFilter
   ): Promise<Paged<DisasterProjection>> => {
-    const disasters = await disasterRepo.find(
-      { type: filter.type, subtype: filter.subtype, status: filter.status },
-      { details: 0, affectedPeople: { $slice: -1 }, images: { $slice: -3 } }
-    );
+    const disasters = await disasterRepo
+      .find({
+        type: filter.type,
+        subtype: filter.subtype,
+        status: filter.status,
+      })
+      .select("-details")
+      .slice("affectedPeople", -1)
+      .slice("images", -3);
     const elements = disasters.length;
     return {
       content: disasters
