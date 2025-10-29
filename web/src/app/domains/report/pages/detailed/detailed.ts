@@ -109,6 +109,12 @@ export class Detailed {
 
   getDetailsComponent(subtype: Subtype) {
     switch (subtype) {
+      case 'EARTHQUAKE':
+        return Earthquake;
+      case 'FLOOD':
+        return Flood;
+      case 'FOREST_FIRE':
+        return ForestFire;
       default:
         throw new Error('Desastre no soportado');
     }

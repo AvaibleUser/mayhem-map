@@ -1,0 +1,75 @@
+@let detail = details();
+
+<div class="bg-base-300/80 rounded-xl shadow-sm p-6 border border-white/40">
+  <h2 class="text-xl font-semibold text-base-content mb-4 flex items-center gap-2">
+    <i-lucide [img]="Water" size="28" class="text-info" />
+    Detalles de la Inundación
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+    <div class="flex items-center gap-6 py-3 px-6 bg-info/10 rounded-lg">
+      <i-lucide [img]="Water" size="24" class="text-info" />
+      <div>
+        <p class="text-sm text-base-content/70">Nivel del Agua</p>
+        <p class="font-medium text-lg">{{ detail.waterLevel }} metros</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-6 py-3 px-6 bg-success/10 rounded-lg">
+      <i-lucide [img]="Map" size="24" class="text-success" />
+      <div>
+        <p class="text-sm text-base-content/70">Área Afectada</p>
+        <p class="font-medium">{{ detail.affectedArea }}</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-6 py-3 px-6 bg-warning/10 rounded-lg">
+      <i-lucide [img]="Clock" size="24" class="text-warning" />
+      <div>
+        <p class="text-sm text-base-content/70">Duración Estimada</p>
+        <p class="font-medium">{{ detail.estimatedDuration | number }} días</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-error/10 rounded-lg p-4">
+    <h3 class="text-lg font-semibold text-base-content mb-3 flex items-center gap-2">
+      <i-lucide [img]="TriangleAlert" size="24" class="text-error" />
+      Daños Estimados
+    </h3>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="text-center py-6 px-3 bg-base-300/85 rounded-lg">
+        <i-lucide [img]="Plant" size="28" class="text-ctp-maroon-700 mb-1 mx-auto" />
+        <p class="font-bold text-ctp-maroon-800 text-lg">
+          {{ detail.damages.crops | currency : 'GTQ' : 'symbol-narrow' }}
+        </p>
+        <p class="text-xs text-base-content/70">Cultivos</p>
+      </div>
+
+      <div class="text-center py-6 px-3 bg-base-300/85 rounded-lg">
+        <i-lucide [img]="Animal" size="28" class="text-ctp-pink-700 mb-1 mx-auto" />
+        <p class="font-bold text-ctp-pink-700 text-lg">
+          {{ detail.damages.livestock | currency : 'GTQ' : 'symbol-narrow' }}
+        </p>
+        <p class="text-xs text-base-content/70">Ganado</p>
+      </div>
+
+      <div class="text-center py-6 px-3 bg-base-300/85 rounded-lg">
+        <i-lucide [img]="Building" size="28" class="text-ctp-mauve-700 mb-1 mx-auto" />
+        <p class="font-bold text-ctp-mauve-700 text-lg">
+          {{ detail.damages.infrastructure | currency : 'GTQ' : 'symbol-narrow' }}
+        </p>
+        <p class="text-xs text-base-content/70">Infraestructura</p>
+      </div>
+
+      <div class="text-center py-6 px-3 bg-base-300/85 rounded-lg">
+        <i-lucide [img]="Home" size="28" class="text-ctp-teal-700 mb-1 mx-auto" />
+        <p class="font-bold text-ctp-teal-700 text-lg">
+          {{ detail.damages.houses | currency : 'GTQ' : 'symbol-narrow' }}
+        </p>
+        <p class="text-xs text-base-content/70">Viviendas</p>
+      </div>
+    </div>
+  </div>
+</div>
