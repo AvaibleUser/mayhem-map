@@ -21,8 +21,11 @@ const keywords: Record<Subtype, string[]> = {
     "weapon",
     "explosion",
     "conflict",
+    "battle",
+    "cannon",
+    "combar vehicle",
   ],
-  GENOCIDE: ["crowd", "protest", "violence", "demonstration", "conflict"],
+  GENOCIDE: ["crowd", "protest", "violence", "demonstration", "conflict", "collapse"],
   HUMAN_RIGHTS_VIOLATION: ["violence", "crime", "terrorism", "attack"],
   FAMINE: ["malnutrition", "poverty", "hunger", "thin", "emaciated"],
 };

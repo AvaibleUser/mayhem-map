@@ -312,7 +312,7 @@ export const addDisaster = z.discriminatedUnion("type", [
           .array(
             z.object({
               date: z.coerce.date(),
-              location: addLocation,
+              location: addLocation.optional(),
               details: z.string(),
               images: z.array(z.string()),
             })
@@ -338,7 +338,10 @@ export const addDisaster = z.discriminatedUnion("type", [
           mentalDisabilities: z.array(z.string()),
           additionalInformation: z.string(),
         }),
-        lastSeen: z.object({ date: z.coerce.date(), location: addLocation }),
+        lastSeen: z.object({
+          date: z.coerce.date(),
+          location: addLocation.optional(),
+        }),
         details: z.string(),
         personalItems: z.array(z.string()),
         comments: z.array(z.string()),

@@ -7,10 +7,10 @@ import {
   ForestFire,
   Genocide,
   HumanRightsViolation,
-  humanSubtypes,
+  humanRightsViolations,
   status,
   types,
-  War,
+  War
 } from "@/types/disaster.model";
 import { values } from "@/types/util.model";
 import { Document, model, ObjectId, Schema } from "mongoose";
@@ -149,7 +149,7 @@ export const humanRightsViolationRepo = disasterRepo.discriminator<
   new Schema<HumanRightsViolation & Document<ObjectId>>({
     type: { type: String, enum: [types.HUMAN], default: types.HUMAN },
     details: {
-      type: { type: String, enum: values(humanSubtypes) },
+      type: { type: String, enum: values(humanRightsViolations) },
       person: {
         name: String,
         age: Number,
