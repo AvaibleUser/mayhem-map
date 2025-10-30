@@ -37,7 +37,7 @@ export class Paged<T extends object, R = unknown> {
   }
 
   isLastPage(): boolean {
-    return this.page!.number <= this.page!.totalPages - 1;
+    return this.page!.number >= this.page!.totalPages - 1;
   }
 
   isFirstPage(): boolean {

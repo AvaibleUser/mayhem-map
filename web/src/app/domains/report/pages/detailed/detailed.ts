@@ -1,8 +1,12 @@
 import { DisasterApi } from '@/report/api/report-api';
 import { AffectedPeople } from '@/report/components/affected-people/affected-people';
 import { Earthquake } from '@/report/components/detailed/earthquake/earthquake';
+import { Famine } from '@/report/components/detailed/famine/famine';
 import { Flood } from '@/report/components/detailed/flood/flood';
 import { ForestFire } from '@/report/components/detailed/forest-fire/forest-fire';
+import { Genocide } from '@/report/components/detailed/genocide/genocide';
+import { HumanRightsViolation } from '@/report/components/detailed/human-rights-violation/human-rights-violation';
+import { War } from '@/report/components/detailed/war/war';
 import { ImagesCarousel } from '@/report/components/images-carousel/images-carousel';
 import { Location } from '@/report/components/location/location';
 import { BaseDisaster, Subtype, Type } from '@/report/models/disaster.model';
@@ -115,6 +119,14 @@ export class Detailed {
         return Flood;
       case 'FOREST_FIRE':
         return ForestFire;
+      case 'WAR':
+        return War;
+      case 'GENOCIDE':
+        return Genocide;
+      case 'HUMAN_RIGHTS_VIOLATION':
+        return HumanRightsViolation;
+      case 'FAMINE':
+        return Famine;
       default:
         throw new Error('Desastre no soportado');
     }

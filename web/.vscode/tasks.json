@@ -3,6 +3,33 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "ng: serve",
+      "type": "process",
+      "isBackground": true,
+      "command": [
+        "/usr/bin/zsh"
+      ],
+      "args": [
+        "-c",
+        "-i",
+        "-l",
+        "ng serve"
+      ],
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "(.*?)"
+          },
+          "endsPattern": {
+            "regexp": "bundle generation complete"
+          }
+        }
+      }
+    },
+    {
       "type": "npm",
       "script": "start",
       "isBackground": true,

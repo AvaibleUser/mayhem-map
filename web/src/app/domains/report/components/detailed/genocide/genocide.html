@@ -1,0 +1,54 @@
+@let detail = details();
+
+<div class="bg-base-300/80 rounded-xl shadow-sm p-6 border border-white/40">
+  <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+    <i-lucide [img]="Alert" size="28" class="text-error" />
+    Detalles del Genocidio
+  </h2>
+
+  <div class="space-y-4 mt-8 flex flex-col gap-4">
+    @for (incident of detail.incidents; track incident.date; let i = $index) {
+    <div class="bg-ctp-pink/10 rounded-lg p-4 border-l-4 border-error flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold flex items-center gap-2">
+          <i-lucide [img]="Calendar" size="24" class="text-ctp-peach" />
+          Incidente {{ i + 1 }} - {{ incident.date | date : 'fullDate' }}
+        </h3>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <i-lucide [img]="MapPin" size="20" class="text-ctp-blue mt-0.5" />
+        <div>
+          <p class="text-sm text-base-content/70">Ubicación</p>
+          <p class="font-medium">
+            @if (incident.location) {
+            {{ incident.location.city }}, {{ incident.location.region }},
+            {{ incident.location.country }}
+            } @else { Indeterminado }
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <i-lucide [img]="FileText" size="20" class="text-ctp-green mt-0.5" />
+        <div>
+          <p class="text-sm text-base-content/70">Detalles</p>
+          <p class="font-medium">{{ incident.details }}</p>
+        </div>
+      </div>
+
+      @if (incident.images.length > 0) {
+      <div class="flex items-start gap-3">
+        <i-lucide [img]="Image" size="20" class="text-ctp-mauve mt-0.5" />
+        <div>
+          <p class="text-sm">
+            Evidencia Documental ({{ incident.images.length }})
+          </p>
+          <p class="text-xs/50">Imágenes registradas como evidencia</p>
+        </div>
+      </div>
+      }
+    </div>
+    }
+  </div>
+</div>

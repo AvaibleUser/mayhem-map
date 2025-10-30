@@ -1,0 +1,39 @@
+@let detail = details();
+
+<div class="bg-base-300/80 rounded-xl shadow-sm p-6 border border-white/40">
+  <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+    <i-lucide [img]="Swords" size="28" class="text-error" />
+    Detalles del Conflicto Bélico
+  </h2>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="bg-ctp-blue/10 rounded-lg p-4">
+      <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+        <i-lucide [img]="Users" size="24" class="text-ctp-blue" />
+        Actores Involucrados
+      </h3>
+
+      <div class="space-y-3">
+        @for (actor of detail.actorsInvolved; track actor.name; let i = $index) {
+        <div class="flex items-center justify-between p-3 bg-base-300/85 rounded">
+          <span class="font-medium">{{ actor.name }}</span>
+          <span class="text-sm">{{ actor.date | date : 'mediumDate' }}</span>
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="bg-warning/10 rounded-lg p-4">
+      <h3 class="text-lg font-semibold mb-3 flex items-center gap-2">
+        <i-lucide [img]="Bomb" size="24" class="text-warning" />
+        Armamento Utilizado
+      </h3>
+
+      <div class="flex flex-wrap gap-4">
+        @for (weapon of getArmament(); track weapon) {
+        <span class="badge bg-base-300/85 h-fit py-1">{{ weapon }}</span>
+        }
+      </div>
+    </div>
+  </div>
+</div>
