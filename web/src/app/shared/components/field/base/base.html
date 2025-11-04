@@ -1,0 +1,40 @@
+@let _control = control(); @let _config = config(); @let _parent = parent();
+
+<fieldset class="fieldset" [class.fieldset-disabled]="_config.disabled">
+  <legend class="fieldset-legend">
+    <span>{{ _config.label }}</span>
+    @if (_config.required) {
+      <span class="text-error">*</span>
+    }
+  </legend>
+
+  <ng-content></ng-content>
+  <div class="hidden" [id]="_parent.value"></div>
+
+  @if (_config.description) {
+    <p class="label-text text-base-content/60 mt-1">{{ _config.description }}</p>
+  }
+  @if (invalid) {
+    <div class="text-error text-sm mt-1">
+      @if (_parent.get(_config.key)?.errors?.['required']) {
+        <span> Este campo es requerido </span>
+      } @else if (_parent.get(_config.key)?.errors?.['minlength']) {
+        <span>
+          Mínimo {{ _parent.get(_config.key)?.errors?.['minlength'].requiredLength }} caracteres
+        </span>
+      } @else if (_parent.get(_config.key)?.errors?.['min']) {
+        <span> Valor mínimo: {{ _parent.get(_config.key)?.errors?.['min'].min }} </span>
+      } @else if (_parent.get(_config.key)?.errors?.['maxlength']) {
+        <span>
+          Máximo {{ _parent.get(_config.key)?.errors?.['maxlength'].requiredLength }} caracteres
+        </span>
+      } @else if (_parent.get(_config.key)?.errors?.['max']) {
+        <span> Valor máximo: {{ _parent.get(_config.key)?.errors?.['max'].max }} </span>
+      } @else if (_config.type === 'select') {
+        <span> Seleccione una de las opciones </span>
+      } @else {
+        <span> El error es: {{ _control?.errors | json }} </span>
+      }
+    </div>
+  }
+</fieldset>

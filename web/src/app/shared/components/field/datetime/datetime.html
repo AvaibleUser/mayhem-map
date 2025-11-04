@@ -1,0 +1,15 @@
+@let _control = control(); @let _config = config(); @let _parent = parent();
+
+<field-base [config]="_config" [control]="_control" [parent]="_parent" [formGroup]="_parent">
+  <div class="join w-full">
+    <input
+      [type]="_config.unit || 'datetime-local'"
+      [formControlName]="_config.key"
+      [placeholder]="_config.placeholder || ''"
+      [min]="_config.min || null"
+      [max]="_config.max || null"
+      class="input input-bordered join-item w-full"
+      [class.input-error]="invalid"
+    />
+  </div>
+</field-base>

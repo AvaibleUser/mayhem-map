@@ -1,0 +1,138 @@
+@let _control = control(); @let _config = config(); @let _parent = parent();
+
+<field-base [config]="_config" [control]="_control" [parent]="_parent" class="col-span-2">
+  <div class="space-y-2 grid grid-cols-1 lg:grid-cols-2 gap-8">
+    @for (item of _control.controls; track $index; let i = $index) {
+      @let conf = getConfig(_config.itemConfig, i);
+      @switch (conf.type) {
+        @case ('text') {
+          <field-text
+            [config]="conf"
+            [control]="getControl(item)"
+            [parent]="_parent"
+            [array]="_config.key"
+            class="contents"
+          >
+            @if (this.min < _control.length) {
+              <button
+                type="button"
+                class="join-item btn btn-soft btn-error border border-white/30"
+                (click)="removeItem(i, _control)"
+              >
+                <i-lucide [img]="Delete" size="16" />
+              </button>
+            }
+          </field-text>
+        }
+        @case ('textarea') {
+          <field-textarea
+            [config]="conf"
+            [control]="getControl(item)"
+            [parent]="_parent"
+            [array]="_config.key"
+            class="contents"
+          >
+            @if (this.min < _control.length) {
+              <button
+                type="button"
+                class="join-item btn btn-soft btn-error border border-white/30"
+                (click)="removeItem(i, _control)"
+              >
+                <i-lucide [img]="Delete" size="16" />
+              </button>
+            }
+          </field-textarea>
+        }
+        @case ('number') {
+          <field-numeric
+            [config]="conf"
+            [control]="getControl(item)"
+            [parent]="_parent"
+            [array]="_config.key"
+            class="contents"
+          >
+            @if (this.min < _control.length) {
+              <button
+                type="button"
+                class="join-item btn btn-soft btn-error border border-white/30"
+                (click)="removeItem(i, _control)"
+              >
+                <i-lucide [img]="Delete" size="16" />
+              </button>
+            }
+          </field-numeric>
+        }
+        @case ('date') {
+          <field-datetime
+            [config]="conf"
+            [control]="getControl(item)"
+            [parent]="_parent"
+            [array]="_config.key"
+            class="contents"
+          >
+            @if (this.min < _control.length) {
+              <button
+                type="button"
+                class="join-item btn btn-soft btn-error border border-white/30"
+                (click)="removeItem(i, _control)"
+              >
+                <i-lucide [img]="Delete" size="16" />
+              </button>
+            }
+          </field-datetime>
+        }
+        @case ('select') {
+          <field-select
+            [config]="conf"
+            [control]="getControl(item)"
+            [parent]="_parent"
+            [array]="_config.key"
+            class="contents"
+          >
+            @if (this.min < _control.length) {
+              <button
+                type="button"
+                class="join-item btn btn-soft btn-error border border-white/30"
+                (click)="removeItem(i, _control)"
+              >
+                <i-lucide [img]="Delete" size="16" />
+              </button>
+            }
+          </field-select>
+        }
+        @case ('group') {
+          <field-group
+            [config]="conf"
+            [control]="getGroup(item)"
+            [parent]="_parent"
+            [array]="_config.key"
+            class="contents"
+          >
+            @if (this.min < _control.length) {
+              <button
+                type="button"
+                class="join-item btn btn-soft btn-error border border-white/30"
+                (click)="removeItem(i, _control)"
+              >
+                <i-lucide [img]="Delete" size="16" />
+              </button>
+            }
+          </field-group>
+        }
+        @default {
+          <p>Tipo de campo no soportado: {{ _config.type }}</p>
+        }
+      }
+    }
+  </div>
+  @if (isAddable(_config, _control)) {
+    <button
+      type="button"
+      class="btn btn-sm btn-block btn-soft bg-base-300/80 justify-center"
+      (click)="addItem(_control, _config)"
+    >
+      <i-lucide [img]="Add" size="16" />
+      {{ _config.addButtonText || 'Agregar' }}
+    </button>
+  }
+</field-base>

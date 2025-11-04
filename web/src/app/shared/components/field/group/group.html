@@ -1,0 +1,74 @@
+@let _control = control(); @let _config = config();
+
+<div class="space-x-2 lg:col-span-2">
+  @if (_config.label) {
+    <h3 class="text-xl font-semibold mb-4 text-accent">{{ _config.label }}</h3>
+  }
+  @if (_config.description) {
+    <p class="label-text text-base-content/60 mt-1">{{ _config.description }}</p>
+  }
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    @for (field of _config.fields; track getTrack(field)) {
+      @if (noDependsOn(field, _control)) {
+        @switch (field.type) {
+          @case ('text') {
+            <field-text
+              [config]="field"
+              [control]="getControl(_control.get(field.key)!)"
+              [parent]="_control"
+              class="contents"
+            />
+          }
+          @case ('textarea') {
+            <field-textarea
+              [config]="field"
+              [control]="getControl(_control.get(field.key)!)"
+              [parent]="_control"
+              class="contents"
+            />
+          }
+          @case ('number') {
+            <field-numeric
+              [config]="field"
+              [control]="getControl(_control.get(field.key)!)"
+              [parent]="_control"
+              class="contents"
+            />
+          }
+          @case ('date') {
+            <field-datetime
+              [config]="field"
+              [control]="getControl(_control.get(field.key)!)"
+              [parent]="_control"
+              class="contents"
+            />
+          }
+          @case ('select') {
+            <field-select
+              [config]="field"
+              [control]="getControl(_control.get(field.key)!)"
+              [parent]="_control"
+              class="contents"
+            />
+          }
+          @case ('array') {
+            <field-list
+              [config]="field"
+              [control]="getArray(_control.get(field.key)!)"
+              [parent]="_control"
+              class="contents"
+            />
+          }
+          @case ('group') {
+            <field-group
+              [config]="field"
+              [control]="getGroup(_control.get(field.key)!)"
+              [(parent)]="parent"
+              class="contents"
+            />
+          }
+        }
+      }
+    }
+  </div>
+</div>

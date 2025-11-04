@@ -1,0 +1,59 @@
+@let _control = control(); @let _config = config(); @let _parent = parent(); @let _array = array();
+
+@if (!_array) {
+  <field-base [config]="_config" [control]="_control" [parent]="_parent" [formGroup]="_parent">
+    <div class="join w-full">
+      @if (_config.unit && _config.unitPosition === 'before') {
+        <span class="join-item bg-base-300 px-4 flex items-center border border-white/30">
+          {{ _config.unit }}
+        </span>
+      }
+      <input
+        type="number"
+        [formControlName]="_config.key"
+        [placeholder]="_config.placeholder || ''"
+        [min]="_config.min || null"
+        [max]="_config.max || null"
+        [step]="_config.step || 1"
+        class="input input-bordered join-item w-full"
+        [class.input-error]="invalid"
+      />
+      @if (_config.unit && _config.unitPosition !== 'before') {
+        <span
+          class="join-item bg-base-300 px-4 flex items-center border border-white/30 whitespace-nowrap"
+        >
+          {{ _config.unit }}
+        </span>
+      }
+    </div>
+  </field-base>
+} @else {
+  <ng-container [formGroup]="_parent">
+    <div [formArrayName]="_array" class="join w-full flex items-stretch">
+      @if (_config.unit && _config.unitPosition === 'before') {
+        <span class="join-item bg-base-300 px-4 flex items-center border border-white/30">
+          {{ _config.unit }}
+        </span>
+      }
+      <input
+        type="number"
+        [formControlName]="_config.key"
+        [placeholder]="_config.placeholder || ''"
+        [min]="_config.min || null"
+        [max]="_config.max || null"
+        [step]="_config.step || 1"
+        class="input input-bordered join-item w-full"
+        [class.input-error]="invalid"
+      />
+      @if (_config.unit && _config.unitPosition !== 'before') {
+        <span
+          class="join-item bg-base-300 px-4 flex items-center border border-white/30 whitespace-nowrap"
+        >
+          {{ _config.unit }}
+        </span>
+      }
+
+      <ng-content></ng-content>
+    </div>
+  </ng-container>
+}

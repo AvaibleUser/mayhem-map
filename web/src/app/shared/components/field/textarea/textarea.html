@@ -1,0 +1,13 @@
+@let _control = control(); @let _config = config(); @let _parent = parent();
+
+<field-base [config]="_config" [control]="_control" [parent]="_parent" [formGroup]="_parent">
+  <textarea
+    rows="3"
+    [formControlName]="_config.key"
+    [placeholder]="_config.placeholder || ''"
+    [minlength]="_config.min || null"
+    [maxlength]="_config.max || null"
+    class="textarea textarea-bordered w-full"
+    [class.input-error]="invalid"
+  ></textarea>
+</field-base>

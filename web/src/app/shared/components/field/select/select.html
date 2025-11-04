@@ -1,0 +1,18 @@
+@let _control = control(); @let _config = config(); @let _parent = parent();
+
+<field-base [config]="_config" [control]="_control" [parent]="_parent" [formGroup]="_parent">
+  <select
+    [formControlName]="_config.key"
+    class="select select-bordered w-full"
+    [class.select-error]="invalid"
+  >
+    <option value="" selected disabled>
+      {{ _config.placeholder || 'Seleccione una opción' }}
+    </option>
+    @for (option of getOptions(_config) | async; track option.value) {
+      <option [ngValue]="option.value" [disabled]="option.disabled">
+        {{ option.label }}
+      </option>
+    }
+  </select>
+</field-base>
