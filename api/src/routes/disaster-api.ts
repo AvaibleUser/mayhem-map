@@ -56,6 +56,11 @@ disasterApi.get("/", query(disasterFilter), async (c) => {
   return c.json(disasters);
 });
 
+disasterApi.get("/earthquakes", async (c) => {
+  const disasters = await disasterController.findAllEarthquakes();
+  return c.json(disasters);
+});
+
 disasterApi.get("/:id", id(), async (c) => {
   const { id } = c.req.valid("param");
   const disaster = await disasterController.find(id);

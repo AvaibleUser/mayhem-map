@@ -10,7 +10,7 @@ import {
   humanRightsViolations,
   status,
   types,
-  War
+  War,
 } from "@/types/disaster.model";
 import { values } from "@/types/util.model";
 import { Document, model, ObjectId, Schema } from "mongoose";
@@ -137,7 +137,7 @@ export const genocideRepo = disasterRepo.discriminator<
   new Schema<Genocide & Document<ObjectId>>({
     type: { type: String, enum: [types.HUMAN], default: types.HUMAN },
     details: {
-      incidents: [{ date: Date, location, details: String, images: [String] }],
+      incidents: [{ date: Date, details: String }],
     },
   })
 );
@@ -164,7 +164,7 @@ export const humanRightsViolationRepo = disasterRepo.discriminator<
         mentalDisabilities: [String],
         additionalInformation: String,
       },
-      lastSeen: { date: Date, location },
+      lastSeen: Date,
       details: String,
       personalItems: [String],
       comments: [String],

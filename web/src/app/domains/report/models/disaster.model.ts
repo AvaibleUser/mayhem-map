@@ -73,9 +73,14 @@ export interface BaseDisaster<T extends Type = Type, ST extends Subtype = Subtyp
   createdAt: Date;
 }
 
+export type AddDisaster<T extends Type = Type, ST extends Subtype = Subtype, D = unknown> = Omit<
+  BaseDisaster<T, ST, D>,
+  '_id' | 'createdBy' | 'createdAt' | 'location' | 'status' | 'affectedPeople' | 'images'
+>;
+
 export type NaturalDisaster<
   NST extends NaturalSubtype = NaturalSubtype,
-  D = unknown
+  D = unknown,
 > = BaseDisaster<'NATURAL', NST, D>;
 
 export type Earthquake = NaturalDisaster<
@@ -143,9 +148,7 @@ export type Genocide = HumanDisaster<
   {
     incidents: {
       date: Date;
-      location: Location;
       details: string;
-      images: string[];
     }[];
   }
 >;
@@ -176,7 +179,7 @@ export type HumanRightsViolation = HumanDisaster<
       mentalDisabilities: string[];
       additionalInformation: string;
     };
-    lastSeen: { date: Date; location: Location };
+    lastSeen: Date;
     details: string;
     personalItems: string[];
     comments: string[];
@@ -193,8 +196,11 @@ export type Famine = HumanDisaster<
   }
 >;
 
-export type GeneralDisaster = Omit<BaseDisaster, 'details' | 'affectedPeople'> & {
-  affectedPeople?: [Required<BaseDisaster>['affectedPeople'][0]];
+export type GeneralDisaster<T extends Type = Type, ST extends Subtype = Subtype> = Omit<
+  BaseDisaster<T, ST>,
+  'details' | 'affectedPeople'
+> & {
+  affectedPeople?: [Required<BaseDisaster<T, ST>>['affectedPeople'][0]];
 };
 
 export type Disaster =

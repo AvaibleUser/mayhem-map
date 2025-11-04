@@ -148,9 +148,7 @@ export type Genocide = HumanDisaster<
   {
     incidents: {
       date: Date;
-      location: Location;
       details: string;
-      images: string[];
     }[];
   }
 >;
@@ -181,7 +179,7 @@ export type HumanRightsViolation = HumanDisaster<
       mentalDisabilities: string[];
       additionalInformation: string;
     };
-    lastSeen: { date: Date; location: Location };
+    lastSeen: Date;
     details: string;
     personalItems: string[];
     comments: string[];
@@ -247,7 +245,10 @@ export type AddAffectedPeople = z.infer<typeof addAffectedPeople>;
 const baseDisaster = z.object({
   name: z.string().optional(),
   startDate: z.coerce.date(),
-  endDate: z.coerce.date().optional(),
+  endDate: z.coerce
+    .date()
+    .optional()
+    .catch(() => undefined),
   description: z.string(),
 });
 
@@ -259,38 +260,38 @@ export const addDisaster = z.discriminatedUnion("type", [
     naturalDisaster.extend({
       subtype: z.literal("EARTHQUAKE"),
       details: z.object({
-        magnitude: z.number(),
-        depth: z.number(),
-        distanceToNearestTown: z.number(),
-        perceivedIntensity: z.number(),
+        magnitude: z.number().min(0).max(10).multipleOf(0.1),
+        depth: z.number().min(0).max(12).multipleOf(1).optional(),
+        distanceToNearestTown: z.number().min(0).optional(),
+        perceivedIntensity: z.number().optional(),
         aftershockOf: z.custom<ObjectId>().optional(),
       }),
     }),
     naturalDisaster.extend({
       subtype: z.literal("FLOOD"),
       details: z.object({
-        waterLevel: z.number(),
+        waterLevel: z.number().min(0).optional(),
         affectedArea: z.string(),
-        estimatedDuration: z.number(),
+        estimatedDuration: z.number().min(0).optional(),
         damages: z.object({
-          crops: z.number(),
-          livestock: z.number(),
-          infrastructure: z.number(),
-          houses: z.number(),
+          crops: z.number().min(0).optional(),
+          livestock: z.number().min(0).optional(),
+          infrastructure: z.number().min(0).optional(),
+          houses: z.number().min(0).optional(),
         }),
       }),
     }),
     naturalDisaster.extend({
       subtype: z.literal("FOREST_FIRE"),
       details: z.object({
-        affectedArea: z.number(),
+        affectedArea: z.number().min(0).optional(),
         cause: z.enum(values(causes)).default("UNDETERMINED"),
-        levelOfSpread: z.number(),
-        resourcesDeployed: z.array(z.string()),
+        levelOfSpread: z.number().min(0).optional(),
+        resourcesDeployed: z.array(z.string()).default([]),
         weatherConditions: z.object({
-          temperature: z.number(),
-          humidity: z.number(),
-          windSpeed: z.number(),
+          temperature: z.number().optional(),
+          humidity: z.number().optional(),
+          windSpeed: z.number().optional(),
         }),
       }),
     }),
@@ -299,10 +300,10 @@ export const addDisaster = z.discriminatedUnion("type", [
     humanDisaster.extend({
       subtype: z.literal("WAR"),
       details: z.object({
-        actorsInvolved: z.array(
-          z.object({ name: z.string(), date: z.coerce.date() })
-        ),
-        armamentUsed: z.array(z.string()),
+        actorsInvolved: z
+          .array(z.object({ name: z.string(), date: z.coerce.date() }))
+          .min(2),
+        armamentUsed: z.array(z.string()).min(1),
       }),
     }),
     humanDisaster.extend({
@@ -312,12 +313,10 @@ export const addDisaster = z.discriminatedUnion("type", [
           .array(
             z.object({
               date: z.coerce.date(),
-              location: addLocation.optional(),
               details: z.string(),
-              images: z.array(z.string()),
             })
           )
-          .default([]),
+          .min(1),
       }),
     }),
     humanDisaster.extend({
@@ -329,31 +328,31 @@ export const addDisaster = z.discriminatedUnion("type", [
           age: z.number(),
           nationality: z.string(),
           gender: z.string(),
-          race: z.string(),
-          height: z.number(),
-          weight: z.number(),
-          hairColor: z.string(),
-          eyeColor: z.string(),
-          physicalDisabilities: z.array(z.string()),
-          mentalDisabilities: z.array(z.string()),
-          additionalInformation: z.string(),
+          race: z.string().optional(),
+          height: z.number().optional(),
+          weight: z.number().optional(),
+          hairColor: z.string().optional(),
+          eyeColor: z.string().optional(),
+          physicalDisabilities: z.array(z.string()).default([]),
+          mentalDisabilities: z.array(z.string()).default([]),
+          additionalInformation: z.string().optional(),
         }),
-        lastSeen: z.object({
-          date: z.coerce.date(),
-          location: addLocation.optional(),
-        }),
+        lastSeen: z.coerce
+          .date()
+          .optional()
+          .catch(() => undefined),
         details: z.string(),
-        personalItems: z.array(z.string()),
-        comments: z.array(z.string()),
+        personalItems: z.array(z.string()).default([]),
+        comments: z.array(z.string()).default([]),
       }),
     }),
     humanDisaster.extend({
       subtype: z.literal("FAMINE"),
       details: z.object({
         indexOfMalnutrition: z.number(),
-        infantMortality: z.number(),
-        generalMortality: z.number(),
-        potentialCauses: z.array(z.string()),
+        infantMortality: z.number().optional(),
+        generalMortality: z.number().optional(),
+        potentialCauses: z.array(z.string()).min(1),
       }),
     }),
   ]),

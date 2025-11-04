@@ -39,6 +39,18 @@ export const disasterController = {
     };
   },
 
+  findAllEarthquakes: async (): Promise<Disaster[]> => {
+    const disasters = await disasterRepo
+      .find({
+        subtype: "EARTHQUAKE",
+        "details.aftershockOf": { $exists: false },
+      })
+      .select("-details")
+      .slice("affectedPeople", -1)
+      .slice("images", -3);
+    return disasters.map((disaster) => disaster.toObject());
+  },
+
   find: async (id: ObjectId): Promise<Disaster> => {
     const disaster = await disasterRepo.findById(id);
     if (!disaster) {

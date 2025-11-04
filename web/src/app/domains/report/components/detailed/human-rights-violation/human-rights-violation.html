@@ -14,26 +14,75 @@
       </h3>
 
       <div class="grid grid-cols-2 gap-6">
+        @let person = detail.person;
         <div>
           <p class="text-base-content/70">Nombre</p>
-          <p class="font-medium">{{ detail.person.name }}</p>
+          <p class="font-medium">{{ person.name }}</p>
         </div>
         <div>
           <p class="text-base-content/70">Edad</p>
-          <p class="font-medium">{{ detail.person.age }} años</p>
+          <p class="font-medium">{{ person.age }} años</p>
         </div>
         <div>
           <p class="text-base-content/70">Nacionalidad</p>
-          <p class="font-medium">{{ detail.person.nationality }}</p>
+          <p class="font-medium">{{ person.nationality }}</p>
         </div>
         <div>
           <p class="text-base-content/70">Género</p>
-          <p class="font-medium">{{ detail.person.gender }}</p>
+          <p class="font-medium">{{ person.gender }}</p>
         </div>
-        <div class="col-span-2">
-          <p class="text-base-content/70">Información Adicional</p>
-          <p class="font-medium">{{ detail.person.additionalInformation || 'No disponible' }}</p>
-        </div>
+        @if (person.race) {
+          <div>
+            <p class="text-base-content/70">Raza</p>
+            <p class="font-medium">{{ person.race }}</p>
+          </div>
+        }
+        @if (person.height) {
+          <div>
+            <p class="text-base-content/70">Altura</p>
+            <p class="font-medium">{{ person.height }} m</p>
+          </div>
+        }
+        @if (person.weight) {
+          <div>
+            <p class="text-base-content/70">Peso</p>
+            <p class="font-medium">{{ person.weight }} Kg</p>
+          </div>
+        }
+        @if (person.hairColor) {
+          <div>
+            <p class="text-base-content/70">Color de pelo</p>
+            <p class="font-medium">{{ person.hairColor }}</p>
+          </div>
+        }
+        @if (person.eyeColor) {
+          <div>
+            <p class="text-base-content/70">Color de ojos</p>
+            <p class="font-medium">{{ person.eyeColor }}</p>
+          </div>
+        }
+        @if (detail.type === 'DISAPPEARANCE') {
+          <div class="col-span-2">
+            <p class="text-base-content/70">Discapacidades físicas</p>
+            @for (disability of person.physicalDisabilities; track disability) {
+              <p class="font-medium">{{ disability }}</p>
+            } @empty {
+              <p class="font-medium">No se registraron discapacidades físicas</p>
+            }
+          </div>
+          <div class="col-span-2">
+            <p class="text-base-content/70">Discapacidades mentales</p>
+            @for (disability of person.mentalDisabilities; track disability) {
+              <p class="font-medium">{{ disability }}</p>
+            } @empty {
+              <p class="font-medium">No se registraron discapacidades mentales</p>
+            }
+          </div>
+          <div class="col-span-2">
+            <p class="text-base-content/70">Información Adicional</p>
+            <p class="font-medium">{{ person.additionalInformation || 'No disponible' }}</p>
+          </div>
+        }
       </div>
     </div>
 
@@ -44,36 +93,36 @@
       </h3>
 
       <div class="flex flex-col gap-6">
+        @if (detail.lastSeen) {
+          <div>
+            <p class="text-base-content/70">Fecha</p>
+            <p class="font-medium">{{ detail.lastSeen | date: 'fullDate' }}</p>
+          </div>
+        }
         <div>
-          <p class="text-base-content/70">Fecha</p>
-          <p class="font-medium">{{ detail.lastSeen.date | date : 'fullDate' }}</p>
-        </div>
-        <div>
-          <p class="text-base-content/70">Edad</p>
-          <p class="font-medium">
-            @if (detail.lastSeen.location; as location) {
-            {{ location.city }}, {{ location.region }}, {{ location.country }} } @else {
-            Indeterminado }
-          </p>
+          <p class="text-base-content/70">Detalles</p>
+          <p class="font-medium leading-9">{{ detail.details }}</p>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="bg-success/10 rounded-lg p-4 mb-4">
-    <h3 class="text-lg font-semibold text-base-content mb-3 flex items-center gap-2">
-      <i-lucide [img]="Package" size="20" class="text-success" />
-      Objetos Personales
-    </h3>
+  @if (detail.type === 'DISAPPEARANCE') {
+    <div class="bg-success/10 rounded-lg p-4 mb-4">
+      <h3 class="text-lg font-semibold text-base-content mb-3 flex items-center gap-2">
+        <i-lucide [img]="Package" size="20" class="text-success" />
+        Objetos Personales
+      </h3>
 
-    <div class="flex flex-wrap gap-4">
-      @for (item of detail.personalItems; track item) {
-      <span class="badge bg-base-300/85 h-fit py-1">{{ item }}</span>
-      } @if (detail.personalItems.length === 0) {
-      <p class="text-base-content/50">No se registraron objetos personales</p>
-      }
+      <div class="flex flex-wrap gap-4">
+        @for (item of detail.personalItems; track item) {
+          <span class="badge bg-base-300/85 h-fit py-1">{{ item }}</span>
+        } @empty {
+          <p class="text-base-content/50">No se registraron objetos personales</p>
+        }
+      </div>
     </div>
-  </div>
+  }
 
   <div class="bg-ctp-surface0/50 rounded-lg p-4">
     <h3 class="text-lg font-semibold text-base-content mb-3 flex items-center gap-2">
@@ -83,12 +132,12 @@
 
     <div class="space-y-2">
       @for (comment of detail.comments; track comment; let i = $index) {
-      <div class="flex gap-3 p-3 bg-base-300/60 rounded">
-        <span class="font-medium text-ctp-blue">{{ i + 1 }}.</span>
-        <p class="text-base-content">{{ comment }}</p>
-      </div>
-      } @if (detail.comments.length === 0) {
-      <p class="text-base-content/50">No hay comentarios registrados</p>
+        <div class="flex gap-3 p-3 bg-base-300/60 rounded">
+          <span class="font-medium text-ctp-blue">{{ i + 1 }}.</span>
+          <p class="text-base-content">{{ comment }}</p>
+        </div>
+      } @empty {
+        <p class="text-base-content/50">No hay comentarios registrados</p>
       }
     </div>
   </div>
