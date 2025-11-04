@@ -1,9 +1,12 @@
 import { Routes } from '@angular/router';
-import { TriangleAlert } from 'lucide-angular';
+import { Siren, TriangleAlert } from 'lucide-angular';
 
 const data = {
   baseUrl: '/disasters',
-  sidebarItems: [{ name: 'Desastres', icon: TriangleAlert, path: '/disasters' }],
+  sidebarItems: [
+    { name: 'Desastres', icon: TriangleAlert, path: '/disasters' },
+    { name: 'Reportar', icon: Siren, path: '/report' },
+  ],
 };
 
 const modules: Routes = [

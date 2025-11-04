@@ -9,6 +9,10 @@ const pages: Routes = [
     path: 'disasters/:id',
     loadComponent: () => import('./pages/detailed/detailed').then((m) => m.Detailed),
   },
+  {
+    path: 'report',
+    loadComponent: () => import('./pages/add/add').then((m) => m.Add),
+  },
 ];
 
 export const routes: Routes = [
