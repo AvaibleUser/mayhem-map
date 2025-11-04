@@ -37,23 +37,9 @@ export class Location {
     L.Marker.prototype.options.icon = defaultIcon;
 
     const geometry = this.$location().geometry;
-    const center = !geometry?.type
-      ? ([15.783471, -90.230759] as [number, number])
-      : geometry?.type === 'Point'
-      ? (geometry.coordinates as [number, number])
-      : (geometry.coordinates[0] as [number, number][]).reduce(
-          (acc, [lon, lat]) => {
-            acc[1] += lon / (geometry.coordinates[0] as [number, number][]).length;
-            acc[0] += lat / (geometry.coordinates[0] as [number, number][]).length;
-            return acc;
-          },
-          [0, 0]
-        );
+    const center = [15.783471, -90.230759] as [number, number];
 
-    this.leafletmap = L.map(this.map().nativeElement, {
-      center,
-      zoom: 18,
-    });
+    this.leafletmap = L.map(this.map().nativeElement, { center, zoom: 18 });
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,
@@ -63,12 +49,14 @@ export class Location {
 
     if (geometry?.type === 'Polygon') {
       const coordinates = (geometry.coordinates[0] as [number, number][]).map((coordinate) =>
-        coordinate.reverse()
+        coordinate.reverse(),
       ) as [number, number][];
-      L.polygon(coordinates, { color: '#f38ba8' }).addTo(this.leafletmap);
+      const polygon = L.polygon(coordinates, { color: '#f38ba8' }).addTo(this.leafletmap);
+      this.leafletmap.fitBounds(polygon.getBounds(), { padding: [20, 20] });
     } else if (geometry?.type === 'Point') {
       const coordinates = geometry.coordinates.reverse() as [number, number];
       L.marker(coordinates).addTo(this.leafletmap);
+      this.leafletmap.setView(coordinates, 8);
     }
   }
 }

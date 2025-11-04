@@ -1,0 +1,27 @@
+@let _control = control(); @let _config = config(); @let _parent = parent();
+
+<field-base [config]="_config" [control]="_control" [parent]="_parent" class="lg:col-span-2">
+  <div class="space-y-2">
+    <div class="flex items-center gap-8 justify-between">
+      <select class="select select-bordered w-full" [value]="type()" (change)="setType($event)">
+        <option value="Point">Punto</option>
+        <option value="Polygon">Polígono</option>
+      </select>
+
+      @if (_config.geometryType !== 'Point') {
+        <button
+          type="button"
+          class="btn btn-soft bg-base-300/80 justify-center"
+          (click)="coordinates.set([])"
+        >
+          <i-lucide [img]="Clear" size="16" />
+          Limpiar
+        </button>
+      }
+    </div>
+
+    <div class="mt-4 h-96 bg-base-200 rounded-lg overflow-hidden flex items-center justify-center">
+      <div id="map" class="size-full" #map></div>
+    </div>
+  </div>
+</field-base>

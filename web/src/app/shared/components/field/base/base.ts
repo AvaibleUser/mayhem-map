@@ -28,6 +28,7 @@ export class Base<Field extends FieldConfig, Form extends AbstractControl> {
     const parent = this.parent();
     return !!(parent.get(field)?.touched && parent.get(field)?.invalid);
   }
+
   private createValidators(field: FieldConfig): any[] {
     const validators = [];
     if (field.required) {
@@ -62,6 +63,8 @@ export class Base<Field extends FieldConfig, Form extends AbstractControl> {
         return this.formBuilder.array([]);
       case 'group':
         return this.formBuilder.group({});
+      case 'geometry':
+        return this.formBuilder.group({ type: field.geometryType, coordinates: [] });
       case 'number':
         return this.formBuilder.control(0, validators);
       case 'date':

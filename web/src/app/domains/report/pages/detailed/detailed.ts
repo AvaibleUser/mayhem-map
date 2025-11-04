@@ -13,7 +13,7 @@ import { BaseDisaster, Subtype, Type } from '@/report/models/disaster.model';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, effect, inject, input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AlertStore } from '@shared/stores/alert-store';
 import {
   Calendar,
@@ -23,6 +23,7 @@ import {
   LucideAngularModule,
   LucideIconData,
   Mountain,
+  Pencil,
   Skull,
   Swords,
   TriangleAlert,
@@ -32,7 +33,14 @@ import {
 
 @Component({
   selector: 'report-detailed',
-  imports: [CommonModule, LucideAngularModule, Location, AffectedPeople, ImagesCarousel],
+  imports: [
+    CommonModule,
+    LucideAngularModule,
+    Location,
+    AffectedPeople,
+    ImagesCarousel,
+    RouterModule,
+  ],
   templateUrl: './detailed.html',
   styles: ``,
 })
@@ -45,6 +53,7 @@ export class Detailed {
 
   readonly Calendar = Calendar;
   readonly Help = HeartHandshake;
+  readonly Edit = Pencil;
 
   disaster?: BaseDisaster;
 

@@ -8,7 +8,8 @@ export type FieldType =
   | 'date'
   | 'file'
   | 'array'
-  | 'group';
+  | 'group'
+  | 'geometry';
 
 export interface BaseFieldConfig {
   key: string;
@@ -45,7 +46,6 @@ export interface ArrayFieldConfig extends BaseFieldConfig {
 }
 
 export interface GroupFieldConfig extends BaseFieldConfig {
-  key: string;
   type: 'group';
   fields: FieldConfig[];
 }
@@ -78,6 +78,11 @@ export interface DateFieldConfig extends BaseFieldConfig {
   unit?: 'date' | 'datetime-local' | 'time';
 }
 
+export interface GeometryFieldConfig extends BaseFieldConfig {
+  type: 'geometry';
+  geometryType: 'Point' | 'Polygon';
+}
+
 export type FieldConfig =
   | SelectFieldConfig
   | ArrayFieldConfig
@@ -85,4 +90,5 @@ export type FieldConfig =
   | NumberFieldConfig
   | TextFieldConfig
   | TextareaFieldConfig
-  | DateFieldConfig;
+  | DateFieldConfig
+  | GeometryFieldConfig;

@@ -2,6 +2,7 @@ import { DisasterApi } from '@/report/api/report-api';
 import { AddDisaster } from '@/report/models/disaster.model';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Group } from '@shared/components/field/group/group';
 import { GroupFieldConfig, SelectFieldConfig } from '@shared/models/field.model';
 import { AlertStore } from '@shared/stores/alert-store';
@@ -18,6 +19,7 @@ export class Add {
   private readonly formBuilder = inject(FormBuilder);
   private readonly disasterApi = inject(DisasterApi);
   private readonly alertStore = inject(AlertStore);
+  private readonly router = inject(Router);
 
   readonly addSchema: typeof addSchema;
   readonly addForm = this.formBuilder.group({});
@@ -54,13 +56,14 @@ export class Add {
     }
 
     const disaster = this.addForm.getRawValue() as AddDisaster;
-    this.disasterApi.create(disaster).subscribe({
-      next: () => {
+    this.disasterApi.createDisaster(disaster).subscribe({
+      next: (newDisaster) => {
         this.alertStore.addAlert({
           message: 'Alerta de desastre creada correctamente',
           type: 'success',
         });
         this.waiting = false;
+        this.router.navigate(['/disasters', newDisaster._id]);
       },
       error: (error) => {
         console.error(error);

@@ -67,6 +67,17 @@
               class="contents"
             />
           }
+          @case ('geometry') {
+            <field-geometry
+              [config]="field"
+              [control]="getGroup(_control.get(field.key)!)"
+              [parent]="_control"
+              class="contents"
+            />
+          }
+          @default {
+            <p>Tipo de campo no soportado</p>
+          }
         }
       }
     }

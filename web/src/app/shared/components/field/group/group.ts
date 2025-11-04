@@ -9,6 +9,7 @@ import {
 } from '@angular/forms';
 import { Base } from '@shared/components/field/base/base';
 import { Datetime } from '@shared/components/field/datetime/datetime';
+import { Geometry } from '@shared/components/field/geometry/geometry';
 import { List } from '@shared/components/field/list/list';
 import { Numeric } from '@shared/components/field/numeric/numeric';
 import { Select } from '@shared/components/field/select/select';
@@ -18,7 +19,17 @@ import { FieldConfig, GroupFieldConfig } from '@shared/models/field.model';
 
 @Component({
   selector: 'field-group',
-  imports: [CommonModule, ReactiveFormsModule, Text, Textarea, Numeric, Datetime, Select, List],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    Text,
+    Textarea,
+    Numeric,
+    Datetime,
+    Select,
+    List,
+    Geometry,
+  ],
   templateUrl: './group.html',
   styles: ``,
 })

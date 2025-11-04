@@ -29,7 +29,7 @@ export interface Location {
   city: string;
   geometry: {
     type: 'Point' | 'Polygon';
-    coordinates: [number, number] | [number, number][][];
+    coordinates: [number, number] | [[number, number][]];
   };
 }
 

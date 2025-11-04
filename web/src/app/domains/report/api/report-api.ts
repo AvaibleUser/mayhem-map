@@ -1,4 +1,9 @@
-import { AddDisaster, BaseDisaster, GeneralDisaster } from '@/report/models/disaster.model';
+import {
+  AddDisaster,
+  BaseDisaster,
+  GeneralDisaster,
+  Location,
+} from '@/report/models/disaster.model';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '@env/environment';
@@ -37,7 +42,11 @@ export class DisasterApi {
     );
   }
 
-  create(disaster: AddDisaster) {
-    return this.http.post(`${this.api}/disasters`, disaster);
+  createDisaster(disaster: AddDisaster) {
+    return this.http.post<BaseDisaster>(`${this.api}/disasters`, disaster);
+  }
+
+  updateLocation(id: string, location: Location) {
+    return this.http.patch<BaseDisaster>(`${this.api}/disasters/${id}/location`, location);
   }
 }
