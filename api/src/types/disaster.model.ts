@@ -208,16 +208,16 @@ export type DisasterProjection = Omit<Disaster, "details">;
 
 export const addLocation = z.object({
   country: z.string(),
-  region: z.string(),
-  city: z.string(),
+  region: z.string().optional(),
+  city: z.string().optional(),
   geometry: z.discriminatedUnion("type", [
     z.object({
       type: z.literal("Point"),
-      coordinates: z.array(z.number()),
+      coordinates: z.array(z.number()).min(2).max(2),
     }),
     z.object({
       type: z.literal("Polygon"),
-      coordinates: z.array(z.array(z.array(z.number()))),
+      coordinates: z.array(z.array(z.array(z.number()).min(2).max(2)).min(3)),
     }),
   ]),
 });

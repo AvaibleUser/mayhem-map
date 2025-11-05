@@ -1,1 +1,35 @@
-<p>archive works!</p>
+@let _control = control(); @let _config = config(); @let _parent = parent(); @let _array = array();
+
+@if (!_array) {
+  <field-base [config]="_config" [control]="_control" [parent]="_parent" [formGroup]="_parent">
+    <input
+      type="file"
+      [formControlName]="_config.key"
+      [accept]="_config.accept || null"
+      class="file-input input-bordered w-full"
+      [class.input-error]="invalid"
+      (change)="changeFile($event)"
+    />
+  </field-base>
+} @else {
+  <ng-container [formGroup]="_parent">
+    <div [formArrayName]="_array || null" class="join w-full flex items-stretch">
+      <span
+        class="join-item font-medium text-ctp-blue px-2 flex items-center bg-base-300 border border-white/30"
+      >
+        {{ +_config.key + 1 }}.
+      </span>
+
+      <input
+        type="file"
+        [formControlName]="_config.key"
+        [accept]="_config.accept || null"
+        class="file-input input-bordered w-full"
+        [class.input-error]="invalid"
+        (change)="changeFile($event)"
+      />
+
+      <ng-content></ng-content>
+    </div>
+  </ng-container>
+}

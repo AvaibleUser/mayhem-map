@@ -21,6 +21,10 @@ const pages: Routes = [
     path: 'report/:id/location',
     loadComponent: () => import('./pages/geolocate/geolocate').then((m) => m.Geolocate),
   },
+  {
+    path: 'report/:id/evidence',
+    loadComponent: () => import('./pages/demonstrate/demonstrate').then((m) => m.Demonstrate),
+  },
 ];
 
 export const routes: Routes = [

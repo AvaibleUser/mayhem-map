@@ -220,3 +220,8 @@ export type AddAffectedPeople = {
   total: number;
   description: string;
 };
+
+export type AddImage = {
+  caption: string;
+  file: File;
+};

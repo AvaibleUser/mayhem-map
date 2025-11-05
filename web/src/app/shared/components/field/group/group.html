@@ -75,6 +75,14 @@
               class="contents"
             />
           }
+          @case ('file') {
+            <field-archive
+              [config]="field"
+              [control]="getControl(_control.get(field.key)!)"
+              [parent]="_control"
+              class="contents"
+            />
+          }
           @default {
             <p>Tipo de campo no soportado</p>
           }

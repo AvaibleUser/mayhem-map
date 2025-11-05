@@ -82,6 +82,8 @@ export class Base<Field extends FieldConfig, Form extends AbstractControl> {
             iso = iso.slice(0, 16);
         }
         return this.formBuilder.control(iso, validators);
+      case 'file':
+        return this.formBuilder.control(null, validators);
       default:
         return this.formBuilder.control('', validators);
     }

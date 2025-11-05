@@ -49,4 +49,8 @@ export class DisasterApi {
   updateLocation(id: string, location: Location) {
     return this.http.patch<BaseDisaster>(`${this.api}/disasters/${id}/location`, location);
   }
+
+  addImage(id: string, image: FormData) {
+    return this.http.patch(`${this.api}/disasters/${id}/images`, image);
+  }
 }

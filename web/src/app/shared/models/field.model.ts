@@ -83,6 +83,12 @@ export interface GeometryFieldConfig extends BaseFieldConfig {
   geometryType: 'Point' | 'Polygon';
 }
 
+export interface FileFieldConfig extends BaseFieldConfig {
+  type: 'file';
+  sourceKey: string;
+  accept?: string;
+}
+
 export type FieldConfig =
   | SelectFieldConfig
   | ArrayFieldConfig
@@ -91,4 +97,5 @@ export type FieldConfig =
   | TextFieldConfig
   | TextareaFieldConfig
   | DateFieldConfig
-  | GeometryFieldConfig;
+  | GeometryFieldConfig
+  | FileFieldConfig;

@@ -48,7 +48,6 @@ export class Geolocate {
   }
 
   addLocation() {
-    console.log(this.geolocateForm.getRawValue());
     this.waiting = true;
     if (this.geolocateForm.invalid) {
       this.alertStore.addAlert({

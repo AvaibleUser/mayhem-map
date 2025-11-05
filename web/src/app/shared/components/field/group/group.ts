@@ -7,6 +7,7 @@ import {
   FormGroup,
   ReactiveFormsModule,
 } from '@angular/forms';
+import { Archive } from '@shared/components/field/archive/archive';
 import { Base } from '@shared/components/field/base/base';
 import { Datetime } from '@shared/components/field/datetime/datetime';
 import { Geometry } from '@shared/components/field/geometry/geometry';
@@ -29,6 +30,7 @@ import { FieldConfig, GroupFieldConfig } from '@shared/models/field.model';
     Select,
     List,
     Geometry,
+    Archive
   ],
   templateUrl: './group.html',
   styles: ``,
