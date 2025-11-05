@@ -7,9 +7,9 @@
         </h1>
 
         <div class="flex items-center gap-2">
-          <a class="btn btn-sm btn-soft btn-info" [routerLink]="['/report', id(), 'location']">
+          <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id()]">
             <i-lucide [img]="Edit" size="16" />
-            Cambiar ubicación
+            Editar
           </a>
 
           <span
@@ -56,10 +56,18 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         <report-affected-people [affectedPeople]="disaster.affectedPeople || []" class="contents" />
-        <report-images-carousel [images]="disaster.images" class="contents" />
-        @if (disaster.location) {
-          <report-location [location]="disaster.location" class="contents" />
-        }
+        <report-images-carousel [images]="disaster.images" class="contents">
+          <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id(), 'location']">
+            <i-lucide [img]="AddImage" size="16" />
+            Agregar imágenes
+          </a>
+        </report-images-carousel>
+        <report-location [location]="disaster.location" class="contents">
+          <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id(), 'location']">
+            <i-lucide [img]="ChangeLocation" size="16" />
+            Cambiar ubicación
+          </a>
+        </report-location>
       </div>
 
       <ng-container

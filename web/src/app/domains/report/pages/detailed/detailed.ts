@@ -20,8 +20,10 @@ import {
   Flame,
   HandFist,
   HeartHandshake,
+  ImagePlus,
   LucideAngularModule,
   LucideIconData,
+  MapPinPen,
   Mountain,
   Pencil,
   Skull,
@@ -54,6 +56,8 @@ export class Detailed {
   readonly Calendar = Calendar;
   readonly Help = HeartHandshake;
   readonly Edit = Pencil;
+  readonly AddImage = ImagePlus;
+  readonly ChangeLocation = MapPinPen;
 
   disaster?: BaseDisaster;
 

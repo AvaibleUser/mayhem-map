@@ -11,7 +11,7 @@ import { LucideAngularModule, MapPin } from 'lucide-angular';
   styles: ``,
 })
 export class Location {
-  readonly $location = input.required<LocationModel>({ alias: 'location' });
+  readonly $location = input<LocationModel>(undefined, { alias: 'location' });
 
   readonly map = viewChild.required<ElementRef<HTMLDivElement>>('map');
 
@@ -36,10 +36,10 @@ export class Location {
     });
     L.Marker.prototype.options.icon = defaultIcon;
 
-    const geometry = this.$location().geometry;
+    const geometry = this.$location()?.geometry;
     const center = [15.783471, -90.230759] as [number, number];
 
-    this.leafletmap = L.map(this.map().nativeElement, { center, zoom: 18 });
+    this.leafletmap = L.map(this.map().nativeElement, { center, zoom: 8 });
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 18,

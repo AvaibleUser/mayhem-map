@@ -1,6 +1,7 @@
 import { DisasterApi } from '@/report/api/report-api';
 import { AddDisaster } from '@/report/models/disaster.model';
-import { Component, inject } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, effect, inject, input } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Group } from '@shared/components/field/group/group';
@@ -20,6 +21,8 @@ export class Add {
   private readonly disasterApi = inject(DisasterApi);
   private readonly alertStore = inject(AlertStore);
   private readonly router = inject(Router);
+
+  readonly id = input<string>();
 
   readonly addSchema: typeof addSchema;
   readonly addForm = this.formBuilder.group({});
@@ -42,6 +45,33 @@ export class Add {
         })),
       ),
     );
+    effect(() => {
+      const id = this.id();
+      if (!id) {
+        return;
+      }
+      this.disasterApi.getDisaster(id).subscribe({
+        next: (disaster) => {
+          this.addForm.reset();
+          this.addForm.patchValue(disaster);
+          this.addForm.valueChanges.subscribe(() => {
+            if (!this.addForm.dirty) {
+              this.addForm
+                .get('details')
+                ?.patchValue(disaster.details as never, { emitEvent: false });
+            }
+          });
+        },
+        error: (error: HttpErrorResponse) => {
+          console.error(error);
+          this.alertStore.addAlert({
+            type: 'error',
+            message: 'Error al obtener el desastre',
+          });
+          this.router.navigate(['/disasters']);
+        },
+      });
+    });
   }
 
   addDisaster() {
@@ -59,7 +89,9 @@ export class Add {
     this.disasterApi.createDisaster(disaster).subscribe({
       next: (newDisaster) => {
         this.alertStore.addAlert({
-          message: 'Alerta de desastre creada correctamente',
+          message: this.id()
+            ? 'Alerta de desastre actualizada correctamente'
+            : 'Alerta de desastre creada correctamente',
           type: 'success',
         });
         this.waiting = false;
