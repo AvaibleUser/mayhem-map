@@ -242,13 +242,15 @@ export const addAffectedPeople = z.object({
 
 export type AddAffectedPeople = z.infer<typeof addAffectedPeople>;
 
+const optionalDate = z.preprocess((value) => {
+  if (!value || typeof value !== "string") return undefined;
+  return new Date(value);
+}, z.date().optional());
+
 const baseDisaster = z.object({
   name: z.string().optional(),
   startDate: z.coerce.date(),
-  endDate: z.coerce
-    .date()
-    .optional()
-    .catch(() => undefined),
+  endDate: optionalDate,
   description: z.string(),
 });
 
@@ -337,10 +339,7 @@ export const addDisaster = z.discriminatedUnion("type", [
           mentalDisabilities: z.array(z.string()).default([]),
           additionalInformation: z.string().optional(),
         }),
-        lastSeen: z.coerce
-          .date()
-          .optional()
-          .catch(() => undefined),
+        lastSeen: optionalDate,
         details: z.string(),
         personalItems: z.array(z.string()).default([]),
         comments: z.array(z.string()).default([]),

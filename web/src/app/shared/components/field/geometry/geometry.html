@@ -3,7 +3,13 @@
 <field-base [config]="_config" [control]="_control" [parent]="_parent" class="lg:col-span-2">
   <div class="space-y-2">
     <div class="flex items-center gap-8 justify-between">
-      <select class="select select-bordered w-full" [value]="type()" (change)="setType($event)">
+      @let _geometry = geometry();
+
+      <select
+        class="select select-bordered w-full"
+        [value]="_geometry.type"
+        (change)="setType($event)"
+      >
         <option value="Point">Punto</option>
         <option value="Polygon">Polígono</option>
       </select>
@@ -12,7 +18,7 @@
         <button
           type="button"
           class="btn btn-soft bg-base-300/80 justify-center"
-          (click)="coordinates.set([])"
+          (click)="setType()"
         >
           <i-lucide [img]="Clear" size="16" />
           Limpiar

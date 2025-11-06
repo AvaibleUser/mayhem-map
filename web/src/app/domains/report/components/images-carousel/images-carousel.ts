@@ -18,4 +18,9 @@ export class ImagesCarousel {
   readonly Image = Image;
   readonly TriangleAlert = TriangleAlert;
   readonly Arrow = ChevronUp;
+  readonly hideSensible: Record<number, boolean> = {};
+
+  toggleSensible(index: number): void {
+    this.hideSensible[index] = !this.hideSensible[index];
+  }
 }

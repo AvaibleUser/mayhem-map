@@ -1,8 +1,17 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component, effect, ElementRef, signal, viewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  computed,
+  effect,
+  ElementRef,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { AbstractControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Base } from '@shared/components/field/base/base';
 import { GeometryFieldConfig } from '@shared/models/field.model';
+import { Geo, LongLat } from '@shared/models/location.model';
 import * as L from 'leaflet';
 import { Eraser, LucideAngularModule } from 'lucide-angular';
 
@@ -16,96 +25,91 @@ export class Geometry<T extends { [K in keyof T]: AbstractControl<any> }>
   extends Base<GeometryFieldConfig, FormGroup<T>>
   implements AfterViewInit
 {
-  readonly type = signal('Point');
-  readonly coordinates = signal<[number, number] | [number, number][][]>([]);
+  readonly geometry = signal<Geo>({ type: 'Point', coordinates: [] });
   readonly map = viewChild.required<ElementRef<HTMLDivElement>>('map');
+  readonly errors = computed(() => {
+    const { type, coordinates } = this.geometry();
+    switch (type) {
+      case 'Point':
+        if (coordinates.length !== 2) {
+          return { required: true };
+        }
+        break;
+
+      case 'Polygon':
+        const inner = coordinates[0] as [number, number][];
+        if (
+          !Array.isArray(inner) ||
+          inner.length < 3 ||
+          !Array.isArray(inner[0]) ||
+          inner.some((c) => c.length !== 2)
+        ) {
+          return { required: true };
+        }
+        break;
+    }
+    return {};
+  });
 
   readonly Clear = Eraser;
 
   touched = false;
   leafletmap?: L.Map;
-  lastGeometry?: L.Polygon | L.Marker;
+  lastGeometry?: L.GeoJSON;
 
   constructor() {
     super();
     effect(() => {
-      const type = this.type();
-      const coordinates = this.coordinates();
+      const geometry = this.geometry();
       const control = this.control();
 
       if (this.touched) {
-        control.get('coordinates')!.patchValue(coordinates as any);
-        control.get('type')!.patchValue(type as any);
-      }
-
-      let errors = null;
-      switch (type) {
-        case 'Point':
-          if (coordinates.length !== 2) {
-            errors = { required: true };
-          }
-          break;
-        case 'Polygon':
-          const inner = coordinates[0] as [number, number][];
-          if (
-            !Array.isArray(inner) ||
-            inner.length < 3 ||
-            !Array.isArray(inner[0]) ||
-            inner.some((c) => c.length !== 2)
-          ) {
-            errors = { required: true };
-          }
-          break;
-      }
-      control.setErrors(errors);
-      if (this.touched) {
+        control.patchValue(geometry as any);
         control.markAsTouched();
       }
+      control.setErrors(this.errors());
 
       if (!this.leafletmap) return;
-      this.addGeometry(coordinates);
+      this.addGeometry(geometry);
     });
   }
 
   ngAfterViewInit(): void {
     this.initMap();
     const control = this.control();
-    control.get('coordinates')?.valueChanges.subscribe((val) => {
+    control.valueChanges.subscribe((val) => {
       if (!this.touched) {
-        this.coordinates.set(val);
-        this.addGeometry(val);
-      }
-    });
-    control.get('type')?.valueChanges.subscribe((val) => {
-      if (!this.touched) {
-        this.type.set(val);
+        this.geometry.set(val as Geo);
+        this.addGeometry(val as Geo);
       }
     });
   }
 
-  setType(event: Event) {
+  setType(event?: Event) {
     this.touched = true;
-    this.type.set((event.target as HTMLSelectElement).value);
-    this.coordinates.set([]);
+    this.geometry.update(({ type }) => ({
+      type: event ? ((event.target as HTMLSelectElement).value as Geo['type']) : type,
+      coordinates: [],
+    }));
   }
 
   setCoordinates(event: L.LeafletMouseEvent) {
     this.touched = true;
-    switch (this.type()) {
-      case 'Point':
-        this.coordinates.set([event.latlng.lng, event.latlng.lat]);
-        break;
-      case 'Polygon':
-        this.coordinates.update((coordinates) => {
-          if (typeof coordinates[0] === 'number') {
+    this.geometry.update(({ type, coordinates }) => {
+      switch (type) {
+        case 'Point':
+          return { type, coordinates: [event.latlng.lng, event.latlng.lat] };
+
+        case 'Polygon':
+          if (!Array.isArray(coordinates[0])) {
             coordinates = [[]];
           }
-          return [
-            [...(coordinates[0] as [number, number][]), [event.latlng.lng, event.latlng.lat]],
-          ];
-        });
-        break;
-    }
+          return {
+            type,
+            coordinates: [[...(coordinates[0] as LongLat[]), [event.latlng.lng, event.latlng.lat]]],
+          };
+      }
+    });
   }
 
   initMap() {
@@ -130,27 +134,22 @@ export class Geometry<T extends { [K in keyof T]: AbstractControl<any> }>
     }).addTo(this.leafletmap);
   }
 
-  addGeometry(coordinates: [number, number] | [number, number][][]) {
+  addGeometry(geometry: Geo) {
     if (this.lastGeometry) {
       this.leafletmap?.removeLayer(this.lastGeometry);
     }
-    if (this.coordinates().length === 0) return;
-
-    switch (this.type()) {
+    if (geometry.coordinates.length === 0) return;
+    switch (geometry.type) {
       case 'Polygon':
-        const polygon = (coordinates[0] as [number, number][]).map((coordinate) =>
-          coordinate.slice().reverse(),
-        ) as [number, number][];
-        if (polygon.length < 3) return;
-        this.lastGeometry = L.polygon(polygon, { color: '#f38ba8' }).addTo(this.leafletmap!);
-        this.leafletmap!.fitBounds(this.lastGeometry.getBounds(), { padding: [20, 20] });
+        if (geometry.coordinates[0].length < 3) return;
         break;
+    }
 
-      case 'Point':
-        const point = coordinates.slice().reverse() as [number, number];
-        this.lastGeometry = L.marker(point).addTo(this.leafletmap!);
-        this.leafletmap!.setView(point);
-        break;
+    this.lastGeometry = L.geoJSON(geometry).addTo(this.leafletmap!);
+    if (geometry.type === 'Point') {
+      this.leafletmap?.setView(this.lastGeometry.getBounds().getCenter());
+    } else {
+      this.leafletmap?.fitBounds(this.lastGeometry.getBounds(), { padding: [20, 20] });
     }
   }
 }

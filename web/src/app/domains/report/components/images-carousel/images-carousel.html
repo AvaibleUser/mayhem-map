@@ -11,22 +11,25 @@
   </div>
 
   @if (images.length) {
-    <div class="carousel w-full h-80">
+    <div class="carousel w-full h-100">
       @for (image of images; track image.url; let i = $index) {
         <div class="carousel-item relative flex-col items-stretch justify-between size-full">
           @if (image.sensible) {
             <div class="absolute top-4 left-4 z-10">
-              <div
-                class="bg-warning/90 text-warning-content text-xs px-2 py-1 rounded-md flex items-center gap-1"
-              >
+              <button class="btn btn-warning btn-soft btn-sm" (click)="toggleSensible(i)">
                 <i-lucide [img]="TriangleAlert" size="14" />
                 <span>Contenido sensible</span>
-              </div>
+              </button>
             </div>
           }
 
           <figure class="rounded-lg h-full overflow-hidden">
-            <img [src]="image.url" [alt]="image.caption" class="w-full h-full object-cover" />
+            <img
+              [src]="image.url"
+              [alt]="image.caption"
+              class="w-full h-full object-cover"
+              [ngClass]="{ 'blur-sm brightness-50 grayscale-100': !hideSensible[i] && image.sensible }"
+            />
           </figure>
 
           <div class="mt-4 text-sm text-base-content/70 text-center">

@@ -4,38 +4,51 @@
     Personas Afectadas
   </h2>
 
-  @if (latestAffected; as latest) {
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-    <div class="text-center p-3 bg-error/10 rounded-lg">
-      <p class="text-2xl font-bold text-error">{{ latest.dead || 0 }}</p>
-      <p class="text-xs text-base-content/70 mt-1">Fallecidos</p>
-    </div>
+  @if (latestAffected(); as latest) {
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="text-center p-3 bg-error/10 rounded-lg">
+        <p class="text-2xl font-bold text-error">{{ latest.dead || 0 }}</p>
+        <p class="text-xs text-base-content/70 mt-1">Fallecidos</p>
+      </div>
 
-    <div class="text-center p-3 bg-warning/10 rounded-lg">
-      <p class="text-2xl font-bold text-warning">{{ latest.injured || 0 }}</p>
-      <p class="text-xs text-base-content/70 mt-1">Heridos</p>
-    </div>
+      <div class="text-center p-3 bg-warning/10 rounded-lg">
+        <p class="text-2xl font-bold text-warning">{{ latest.injured || 0 }}</p>
+        <p class="text-xs text-base-content/70 mt-1">Heridos</p>
+      </div>
 
-    <div class="text-center p-3 bg-info/10 rounded-lg">
-      <p class="text-2xl font-bold text-info">{{ latest.displaced || 0 }}</p>
-      <p class="text-xs text-base-content/70 mt-1">Desplazados</p>
-    </div>
+      <div class="text-center p-3 bg-info/10 rounded-lg">
+        <p class="text-2xl font-bold text-info">{{ latest.displaced || 0 }}</p>
+        <p class="text-xs text-base-content/70 mt-1">Desplazados</p>
+      </div>
 
-    <div class="text-center p-3 bg-accent/10 rounded-lg">
-      <p class="text-2xl font-bold text-accent">{{ latest.missing || 0 }}</p>
-      <p class="text-xs text-base-content/70 mt-1">Desaparecidos</p>
+      <div class="text-center p-3 bg-accent/10 rounded-lg">
+        <p class="text-2xl font-bold text-accent">{{ latest.missing || 0 }}</p>
+        <p class="text-xs text-base-content/70 mt-1">Desaparecidos</p>
+      </div>
     </div>
-  </div>
   } @else {
-  <div class="flex items-center justify-center my-4">
-    <p class="text-base-content/40 text-xl">Aun recopilando información...</p>
-  </div>
+    <div class="flex items-center justify-center my-4">
+      <p class="text-base-content/40 text-xl">Aun recopilando información...</p>
+    </div>
   }
 
   <div class="mt-2">
-    <p class="text-sm font-medium text-base-content/70 mb-2">Progresión a lo largo del tiempo:</p>
-    <div class="h-40 bg-base-200 rounded-lg flex items-center justify-center">
-      <p class="text-base-content/40">Gráfico de la historia de afectados...</p>
+    <p class="text-sm font-medium text-base-content/70 mb-4">
+      Progresión de afectados a lo largo del tiempo:
+    </p>
+    <div class="h-80 rounded-lg p-4">
+      <apx-chart
+        [series]="chartSeries()"
+        [chart]="chartConfig"
+        [xaxis]="xaxis"
+        [yaxis]="yaxis"
+        [colors]="chartColors"
+        [stroke]="stroke"
+        [markers]="markers"
+        [legend]="legend"
+        [tooltip]="tooltip"
+        class="w-full"
+      ></apx-chart>
     </div>
   </div>
 </div>

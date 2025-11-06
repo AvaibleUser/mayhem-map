@@ -86,7 +86,11 @@ export class Add {
     }
 
     const disaster = this.addForm.getRawValue() as AddDisaster;
-    this.disasterApi.createDisaster(disaster).subscribe({
+    const id = this.id();
+    const action = id
+      ? this.disasterApi.updateDisaster(id, disaster)
+      : this.disasterApi.createDisaster(disaster);
+    action.subscribe({
       next: (newDisaster) => {
         this.alertStore.addAlert({
           message: this.id()

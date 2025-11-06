@@ -47,16 +47,11 @@ export class Location {
       attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(this.leafletmap);
 
-    if (geometry?.type === 'Polygon') {
-      const coordinates = (geometry.coordinates[0] as [number, number][]).map((coordinate) =>
-        coordinate.reverse(),
-      ) as [number, number][];
-      const polygon = L.polygon(coordinates, { color: '#f38ba8' }).addTo(this.leafletmap);
-      this.leafletmap.fitBounds(polygon.getBounds(), { padding: [20, 20] });
-    } else if (geometry?.type === 'Point') {
-      const coordinates = geometry.coordinates.reverse() as [number, number];
-      L.marker(coordinates).addTo(this.leafletmap);
-      this.leafletmap.setView(coordinates, 8);
+    const geom = L.geoJSON(geometry).addTo(this.leafletmap!);
+    if (geometry?.type === 'Point') {
+      this.leafletmap?.setView(geom.getBounds().getCenter());
+    } else {
+      this.leafletmap?.fitBounds(geom.getBounds(), { padding: [20, 20] });
     }
   }
 }

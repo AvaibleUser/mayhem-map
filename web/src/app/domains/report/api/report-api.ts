@@ -46,6 +46,10 @@ export class DisasterApi {
     return this.http.post<BaseDisaster>(`${this.api}/disasters`, disaster);
   }
 
+  updateDisaster(id: string, disaster: AddDisaster) {
+    return this.http.put<BaseDisaster>(`${this.api}/disasters/${id}`, disaster);
+  }
+
   updateLocation(id: string, location: Location) {
     return this.http.patch<BaseDisaster>(`${this.api}/disasters/${id}/location`, location);
   }
