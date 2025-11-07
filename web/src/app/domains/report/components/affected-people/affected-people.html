@@ -1,8 +1,12 @@
 <div class="bg-base-300/80 rounded-xl shadow-sm p-6 border border-white/40">
-  <h2 class="text-xl font-semibold text-base-content mb-4 flex items-center gap-2">
-    <i-lucide [img]="Users" size="28" class="text-error" />
-    Personas Afectadas
-  </h2>
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-xl font-semibold text-base-content flex items-center gap-2">
+      <i-lucide [img]="Users" size="28" class="text-error" />
+      Personas Afectadas
+    </h2>
+
+    <ng-content></ng-content>
+  </div>
 
   @if (latestAffected(); as latest) {
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">

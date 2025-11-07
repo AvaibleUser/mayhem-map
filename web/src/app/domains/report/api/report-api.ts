@@ -1,4 +1,5 @@
 import {
+  AddAffectedPeople,
   AddDisaster,
   BaseDisaster,
   GeneralDisaster,
@@ -48,6 +49,10 @@ export class DisasterApi {
 
   updateDisaster(id: string, disaster: AddDisaster) {
     return this.http.put<BaseDisaster>(`${this.api}/disasters/${id}`, disaster);
+  }
+
+  addAffectedPeople(id: string, people: AddAffectedPeople) {
+    return this.http.post<BaseDisaster>(`${this.api}/disasters/${id}/affected-people`, people);
   }
 
   updateLocation(id: string, location: Location) {

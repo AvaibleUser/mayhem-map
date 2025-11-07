@@ -25,6 +25,10 @@ const pages: Routes = [
     path: 'report/:id/evidence',
     loadComponent: () => import('./pages/demonstrate/demonstrate').then((m) => m.Demonstrate),
   },
+  {
+    path: 'report/:id/victims',
+    loadComponent: () => import('./pages/victims/victims').then((m) => m.Victims),
+  },
 ];
 
 export const routes: Routes = [

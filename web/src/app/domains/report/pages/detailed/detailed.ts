@@ -29,6 +29,7 @@ import {
   Skull,
   Swords,
   TriangleAlert,
+  UserPlus,
   Waves,
   WheatOff,
 } from 'lucide-angular';
@@ -56,6 +57,7 @@ export class Detailed {
   readonly Calendar = Calendar;
   readonly Help = HeartHandshake;
   readonly Edit = Pencil;
+  readonly AddPeople = UserPlus;
   readonly AddImage = ImagePlus;
   readonly ChangeLocation = MapPinPen;
 
