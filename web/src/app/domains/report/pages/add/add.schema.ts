@@ -13,7 +13,6 @@ const types: FieldConfig = {
   label: 'Tipo en general',
   placeholder: 'Seleccione un tipo de desastre',
   required: true,
-  multiple: true,
   options: [
     { value: 'NATURAL', label: 'Desastre natural' },
     { value: 'HUMAN', label: 'Desastre humano' },

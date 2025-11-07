@@ -6,6 +6,10 @@ const pages: Routes = [
     loadComponent: () => import('./pages/disasters/disasters').then((m) => m.Disasters),
   },
   {
+    path: 'locations',
+    loadComponent: () => import('./pages/global/global').then((m) => m.Global),
+  },
+  {
     path: 'disasters/:id',
     loadComponent: () => import('./pages/detailed/detailed').then((m) => m.Detailed),
   },

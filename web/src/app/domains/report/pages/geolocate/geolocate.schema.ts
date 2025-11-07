@@ -13,7 +13,6 @@ export const geolocateSchema: GroupFieldConfig = {
       type: 'geometry',
       label: 'Coordenadas',
       required: true,
-      geometryType: 'Polygon',
     },
   ],
 };

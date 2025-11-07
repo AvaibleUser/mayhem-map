@@ -1,7 +1,10 @@
-@let _control = control(); @let _config = config(); @let _parent = parent();
+@let _control = control(); @let _config = config(); @let _parent = parent(); @let _size = size();
 
 <field-base [config]="_config" [control]="_control" [parent]="_parent" class="col-span-2">
-  <div class="space-y-2 grid grid-cols-1 lg:grid-cols-2 gap-8">
+  <div
+    class="space-y-2 grid grid-cols-1 gap-8"
+    [ngClass]="{ 'lg:grid-cols-2': !['xs', 'sm'].includes(_size!) }"
+  >
     @for (item of _control.controls; track $index; let i = $index) {
       @let conf = getConfig(_config.itemConfig, i);
       @switch (conf.type) {
@@ -11,6 +14,7 @@
             [control]="getControl(item)"
             [parent]="_parent"
             [array]="_config.key"
+            [size]="_size"
             class="contents"
           >
             @if (this.min < _control.length) {
@@ -30,6 +34,7 @@
             [control]="getControl(item)"
             [parent]="_parent"
             [array]="_config.key"
+            [size]="_size"
             class="contents"
           >
             @if (this.min < _control.length) {
@@ -49,6 +54,7 @@
             [control]="getControl(item)"
             [parent]="_parent"
             [array]="_config.key"
+            [size]="_size"
             class="contents"
           >
             @if (this.min < _control.length) {
@@ -68,6 +74,7 @@
             [control]="getControl(item)"
             [parent]="_parent"
             [array]="_config.key"
+            [size]="_size"
             class="contents"
           >
             @if (this.min < _control.length) {
@@ -87,6 +94,7 @@
             [control]="getControl(item)"
             [parent]="_parent"
             [array]="_config.key"
+            [size]="_size"
             class="contents"
           >
             @if (this.min < _control.length) {
@@ -106,6 +114,7 @@
             [control]="getGroup(item)"
             [parent]="_parent"
             [array]="_config.key"
+            [size]="_size"
             class="contents"
           >
             @if (this.min < _control.length) {

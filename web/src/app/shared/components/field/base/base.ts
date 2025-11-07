@@ -18,6 +18,7 @@ import { FieldConfig } from '@shared/models/field.model';
 export class Base<Field extends FieldConfig, Form extends AbstractControl> {
   protected readonly formBuilder = inject(FormBuilder);
 
+  readonly size = input<'xs' | 'sm' | 'md' | 'lg' | 'xl'>();
   readonly array = input<string>();
   readonly config = input.required<Field>();
   readonly control = input.required<Form>();

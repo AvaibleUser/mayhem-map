@@ -1,20 +1,33 @@
-@let _control = control(); @let _config = config(); @let _parent = parent();
+@let _control = control(); @let _config = config(); @let _parent = parent(); @let _size = size();
 
-<field-base [config]="_config" [control]="_control" [parent]="_parent" class="lg:col-span-2">
+<field-base
+  [config]="_config"
+  [control]="_control"
+  [parent]="_parent"
+  [ngClass]="{ 'lg:col-span-2': !['xs', 'sm'].includes(_size!) }"
+>
   <div class="space-y-2">
     <div class="flex items-center gap-8 justify-between">
       @let _geometry = geometry();
+      @if (!_config.geometryType) {
+        <select
+          class="select select-bordered w-full"
+          [ngClass]="{
+            'select-xs': _size === 'xs',
+            'select-sm': _size === 'sm',
+            'select-md': _size === 'md',
+            'select-lg': _size === 'lg',
+            'select-xl': _size === 'xl',
+          }"
+          [value]="_geometry.type"
+          (change)="setType($event)"
+        >
+          <option value="Point">Punto</option>
+          <option value="Polygon">Polígono</option>
+        </select>
+      }
 
-      <select
-        class="select select-bordered w-full"
-        [value]="_geometry.type"
-        (change)="setType($event)"
-      >
-        <option value="Point">Punto</option>
-        <option value="Polygon">Polígono</option>
-      </select>
-
-      @if (_config.geometryType !== 'Point') {
+      @if (_geometry.type !== 'Point') {
         <button
           type="button"
           class="btn btn-soft bg-base-300/80 justify-center"

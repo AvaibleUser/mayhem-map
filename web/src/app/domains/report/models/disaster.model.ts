@@ -78,6 +78,16 @@ export type AddDisaster<T extends Type = Type, ST extends Subtype = Subtype, D =
   '_id' | 'createdBy' | 'createdAt' | 'location' | 'status' | 'affectedPeople' | 'images'
 >;
 
+export interface Filter {
+  type?: Type | '';
+  subtype?: Subtype | '';
+  status?: Status;
+  startDate?: Date | '';
+  endDate?: Date | '';
+  point?: [number, number];
+  radius?: number;
+}
+
 export type NaturalDisaster<
   NST extends NaturalSubtype = NaturalSubtype,
   D = unknown,

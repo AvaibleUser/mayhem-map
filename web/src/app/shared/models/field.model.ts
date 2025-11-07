@@ -80,7 +80,7 @@ export interface DateFieldConfig extends BaseFieldConfig {
 
 export interface GeometryFieldConfig extends BaseFieldConfig {
   type: 'geometry';
-  geometryType: 'Point' | 'Polygon';
+  geometryType?: 'Point' | 'Polygon';
 }
 
 export interface FileFieldConfig extends BaseFieldConfig {

@@ -8,6 +8,7 @@ import {
   Genocide,
   HumanRightsViolation,
   humanRightsViolations,
+  Location,
   status,
   types,
   War,
@@ -15,15 +16,17 @@ import {
 import { values } from "@/types/util.model";
 import { Document, model, ObjectId, Schema } from "mongoose";
 
-const location = {
+const geometry = new Schema({
+  type: { type: String, enum: ["Point", "Polygon"] },
+  coordinates: { type: Schema.Types.Mixed },
+});
+
+const location = new Schema<Location>({
   country: String,
   region: String,
   city: String,
-  geometry: {
-    type: { type: String, enum: ["Point", "Polygon"] },
-    coordinates: { type: Schema.Types.Mixed, index: "2dsphere" },
-  },
-};
+  geometry: { type: geometry },
+});
 
 const disasterSchema = new Schema<Disaster & Document<ObjectId>>(
   {
@@ -59,6 +62,8 @@ const disasterSchema = new Schema<Disaster & Document<ObjectId>>(
   },
   { discriminatorKey: "subtype" }
 );
+
+disasterSchema.index({ "location.geometry": "2dsphere" });
 
 export const disasterRepo = model<Disaster & Document<ObjectId>>(
   "disasters",

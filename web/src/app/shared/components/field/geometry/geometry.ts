@@ -8,7 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { AbstractControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { AbstractControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Base } from '@shared/components/field/base/base';
 import { GeometryFieldConfig } from '@shared/models/field.model';
 import { Geo, LongLat } from '@shared/models/location.model';
@@ -17,7 +17,7 @@ import { Eraser, LucideAngularModule } from 'lucide-angular';
 
 @Component({
   selector: 'field-geometry',
-  imports: [Base, CommonModule, FormsModule, ReactiveFormsModule, LucideAngularModule],
+  imports: [Base, CommonModule, ReactiveFormsModule, LucideAngularModule],
   templateUrl: './geometry.html',
   styles: ``,
 })
@@ -40,7 +40,7 @@ export class Geometry<T extends { [K in keyof T]: AbstractControl<any> }>
         const inner = coordinates[0] as [number, number][];
         if (
           !Array.isArray(inner) ||
-          inner.length < 3 ||
+          inner.length < 4 ||
           !Array.isArray(inner[0]) ||
           inner.some((c) => c.length !== 2)
         ) {
@@ -48,7 +48,7 @@ export class Geometry<T extends { [K in keyof T]: AbstractControl<any> }>
         }
         break;
     }
-    return {};
+    return null;
   });
 
   readonly Clear = Eraser;
@@ -102,7 +102,7 @@ export class Geometry<T extends { [K in keyof T]: AbstractControl<any> }>
 
         case 'Polygon':
           if (!Array.isArray(coordinates[0])) {
-            coordinates = [[]];
+            coordinates = [[[event.latlng.lng, event.latlng.lat]]];
           }
           return {
             type,
@@ -141,7 +141,7 @@ export class Geometry<T extends { [K in keyof T]: AbstractControl<any> }>
     if (geometry.coordinates.length === 0) return;
     switch (geometry.type) {
       case 'Polygon':
-        if (geometry.coordinates[0].length < 3) return;
+        if (geometry.coordinates[0].length < 4) return;
         break;
     }
 

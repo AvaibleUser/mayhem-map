@@ -2,6 +2,8 @@
 
 @if (!_array) {
   <field-base [config]="_config" [control]="_control" [parent]="_parent" [formGroup]="_parent">
+    @let _size = size();
+
     <input
       type="text"
       [formControlName]="_config.key"
@@ -9,6 +11,13 @@
       [min]="_config.min || null"
       [max]="_config.max || null"
       class="input input-bordered w-full"
+      [ngClass]="{
+        'input-xs': _size === 'xs',
+        'input-sm': _size === 'sm',
+        'input-md': _size === 'md',
+        'input-lg': _size === 'lg',
+        'input-xl': _size === 'xl',
+      }"
       [class.input-error]="invalid"
     />
   </field-base>
@@ -20,6 +29,7 @@
       >
         {{ +_config.key + 1 }}.
       </span>
+      @let _size = size();
 
       <input
         type="text"
@@ -28,6 +38,13 @@
         [min]="_config.min || null"
         [max]="_config.max || null"
         class="input input-bordered w-full"
+        [ngClass]="{
+          'input-xs': _size === 'xs',
+          'input-sm': _size === 'sm',
+          'input-md': _size === 'md',
+          'input-lg': _size === 'lg',
+          'input-xl': _size === 'xl',
+        }"
         [class.input-error]="invalid"
       />
 

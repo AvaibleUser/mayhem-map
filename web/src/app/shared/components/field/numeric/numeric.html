@@ -8,6 +8,8 @@
           {{ _config.unit }}
         </span>
       }
+      @let s = size();
+
       <input
         type="number"
         [formControlName]="_config.key"
@@ -16,6 +18,13 @@
         [max]="_config.max || null"
         [step]="_config.step || 1"
         class="input input-bordered join-item w-full"
+        [ngClass]="{
+          'input-xs': s === 'xs',
+          'input-sm': s === 'sm',
+          'input-md': s === 'md',
+          'input-lg': s === 'lg',
+          'input-xl': s === 'xl',
+        }"
         [class.input-error]="invalid"
       />
       @if (_config.unit && _config.unitPosition !== 'before') {
@@ -35,6 +44,8 @@
           {{ _config.unit }}
         </span>
       }
+      @let s = size();
+
       <input
         type="number"
         [formControlName]="_config.key"
@@ -43,6 +54,13 @@
         [max]="_config.max || null"
         [step]="_config.step || 1"
         class="input input-bordered join-item w-full"
+        [ngClass]="{
+          'input-xs': s === 'xs',
+          'input-sm': s === 'sm',
+          'input-md': s === 'md',
+          'input-lg': s === 'lg',
+          'input-xl': s === 'xl',
+        }"
         [class.input-error]="invalid"
       />
       @if (_config.unit && _config.unitPosition !== 'before') {

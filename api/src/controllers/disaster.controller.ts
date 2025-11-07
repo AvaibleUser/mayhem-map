@@ -23,6 +23,16 @@ export const disasterController = {
         type: filter.type,
         subtype: filter.subtype,
         status: filter.status,
+        startDate: filter.startDate ? { $gte: filter.startDate } : undefined,
+        endDate: filter.endDate ? { $lte: filter.endDate } : undefined,
+        "location.geometry":
+          filter.point && filter.radius
+            ? {
+                $geoWithin: {
+                  $centerSphere: [filter.point, filter.radius / 6378100],
+                },
+              }
+            : undefined,
       })
       .select("-details")
       .slice("affectedPeople", -1)

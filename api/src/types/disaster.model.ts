@@ -200,6 +200,10 @@ export const filter = pageable.extend({
   type: z.enum(values(types)).optional(),
   subtype: z.enum(values(subtypes)).optional(),
   status: z.enum(values(status)).optional(),
+  startDate: z.coerce.date().optional(),
+  endDate: z.coerce.date().optional(),
+  point: z.array(z.coerce.number()).min(2).max(2).optional(),
+  radius: z.coerce.number().optional(),
 });
 
 export type Filter = z.infer<typeof filter>;

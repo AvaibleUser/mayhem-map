@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, effect } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Base } from '@shared/components/field/base/base';
@@ -5,7 +6,7 @@ import { FileFieldConfig } from '@shared/models/field.model';
 
 @Component({
   selector: 'field-archive',
-  imports: [Base, ReactiveFormsModule],
+  imports: [Base, ReactiveFormsModule, CommonModule],
   templateUrl: './archive.html',
   styles: ``,
 })

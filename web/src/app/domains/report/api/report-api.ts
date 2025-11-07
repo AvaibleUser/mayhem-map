@@ -2,6 +2,7 @@ import {
   AddAffectedPeople,
   AddDisaster,
   BaseDisaster,
+  Filter,
   GeneralDisaster,
   Location,
 } from '@/report/models/disaster.model';
@@ -17,16 +18,22 @@ export class DisasterApi {
   private readonly api = environment.apiUrl;
   private readonly http = inject(HttpClient);
 
-  getDisasters(pageable: Pageable = {}) {
-    const params = Object.entries(pageable).reduce(
+  private toParams(
+    params: [string, string | number | boolean | string[]][],
+  ): Record<string, string | number | boolean | string[]> {
+    return params.reduce(
       (acc, [key, value]) => {
-        if (value !== undefined && value !== null) {
-          acc[key] = value.toString();
+        if (value !== undefined && value !== null && value !== '') {
+          acc[key] = value;
         }
         return acc;
       },
-      {} as Record<string, string | number | boolean>,
+      {} as Record<string, string | number | boolean | string[]>,
     );
+  }
+
+  getDisasters(pageable: Pageable = {}, filter: Filter = {}) {
+    const params = this.toParams(Object.entries(pageable).concat(Object.entries(filter)));
 
     return this.http.get<Page<GeneralDisaster>>(`${this.api}/disasters`, {
       params,

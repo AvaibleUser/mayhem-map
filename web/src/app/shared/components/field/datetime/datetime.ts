@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, effect } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Base } from '@shared/components/field/base/base';
@@ -5,7 +6,7 @@ import { DateFieldConfig } from '@shared/models/field.model';
 
 @Component({
   selector: 'field-datetime',
-  imports: [Base, ReactiveFormsModule],
+  imports: [Base, ReactiveFormsModule, CommonModule],
   templateUrl: './datetime.html',
   styles: ``,
 })
