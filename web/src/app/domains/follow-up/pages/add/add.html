@@ -1,0 +1,32 @@
+@let _id = id();
+
+<div class="bg-base-100 py-12 mx-4">
+  <div class="container mx-auto xl:max-w-6xl 2xl:max-w-7xl">
+    <div class="text-center mb-12">
+      <h1 class="text-3xl font-bold text-primary">
+        {{ !_id ? 'Crear un nuevo evento' : 'Editar evento' }}
+      </h1>
+    </div>
+
+    <form [formGroup]="addForm" (ngSubmit)="addEvent()" class="space-y-5">
+      <field-group [config]="addSchema" [control]="addForm" [(parent)]="addForm" />
+
+      <button
+        type="submit"
+        class="btn btn-block font-semibold mt-8"
+        [class.btn-primary]="!waiting"
+        [class.btn-disabled]="waiting"
+      >
+        @if (waiting) {
+          <span class="loading loading-dots loading-xs"></span>
+        } @else {
+          @if (_id) {
+            Actualizar evento
+          } @else {
+            Crear evento
+          }
+        }
+      </button>
+    </form>
+  </div>
+</div>

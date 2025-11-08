@@ -13,14 +13,14 @@
           </a>
 
           <span
-            class="badge badge-lg"
+            class="badge"
             [ngClass]="{
               'badge-error animate-pulse': disaster.status === 'ACTIVE',
               'badge-warning': disaster.status === 'MONITORING',
               'badge-success': disaster.status === 'FINISHED',
             }"
           >
-            {{ disaster.status }}
+            {{ getStatus(disaster.status) | uppercase }}
           </span>
         </div>
       </div>
@@ -83,6 +83,8 @@
           inputs: { details: disaster.details }
         "
       />
+
+      <follow-up-event-preview [disasterId]="disaster._id" />
     </div>
   </div>
 } @else {

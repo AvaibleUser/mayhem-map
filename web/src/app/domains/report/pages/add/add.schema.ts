@@ -144,7 +144,7 @@ const forestFireSchema: GroupFieldConfig = {
       key: 'resourcesDeployed',
       type: 'array',
       label: 'Recursos desplegados',
-      itemConfig: { key: 'resource', type: 'text', label: 'Recurso' },
+      itemConfig: { key: 'resource', type: 'text', label: 'Recurso', required: true },
     },
     {
       key: 'weatherConditions',
@@ -249,7 +249,7 @@ const humanRightsViolationSchema: GroupFieldConfig = {
       type: 'array',
       label: 'Objetos personales',
       dependsOn: { key: 'type', value: 'DISAPPEARANCE' },
-      itemConfig: { key: 'item', type: 'text', label: '' },
+      itemConfig: { key: 'item', type: 'text', label: '', required: true },
     },
     {
       key: 'person',

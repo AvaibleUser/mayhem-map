@@ -1,4 +1,4 @@
-import { DisasterApi } from '@/report/api/report-api';
+import { ReportApi } from '@/report/api/report-api';
 import { Location } from '@/report/models/disaster.model';
 import { geolocateSchema } from '@/report/pages/geolocate/geolocate.schema';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -16,7 +16,7 @@ import { AlertStore } from '@shared/stores/alert-store';
 })
 export class Geolocate {
   private readonly formBuilder = inject(FormBuilder);
-  private readonly disasterApi = inject(DisasterApi);
+  private readonly disasterApi = inject(ReportApi);
   private readonly alertStore = inject(AlertStore);
   private readonly router = inject(Router);
 

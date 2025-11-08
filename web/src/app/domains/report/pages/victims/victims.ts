@@ -1,4 +1,4 @@
-import { DisasterApi } from '@/report/api/report-api';
+import { ReportApi } from '@/report/api/report-api';
 import { AddAffectedPeople, BaseDisaster } from '@/report/models/disaster.model';
 import { victimsSchema } from '@/report/pages/victims/victims.schema';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -18,7 +18,7 @@ type LatestAffected = Required<BaseDisaster>['affectedPeople'][number];
 })
 export class Victims {
   private readonly formBuilder = inject(FormBuilder);
-  private readonly disasterApi = inject(DisasterApi);
+  private readonly disasterApi = inject(ReportApi);
   private readonly alertStore = inject(AlertStore);
   private readonly router = inject(Router);
 

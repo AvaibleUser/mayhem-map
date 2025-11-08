@@ -1,4 +1,5 @@
-import { DisasterApi } from '@/report/api/report-api';
+import { EventPreview } from '@/follow-up/components/event-preview/event-preview';
+import { ReportApi } from '@/report/api/report-api';
 import { AffectedPeople } from '@/report/components/affected-people/affected-people';
 import { Earthquake } from '@/report/components/detailed/earthquake/earthquake';
 import { Famine } from '@/report/components/detailed/famine/famine';
@@ -9,7 +10,7 @@ import { HumanRightsViolation } from '@/report/components/detailed/human-rights-
 import { War } from '@/report/components/detailed/war/war';
 import { ImagesCarousel } from '@/report/components/images-carousel/images-carousel';
 import { Location } from '@/report/components/location/location';
-import { BaseDisaster, Subtype, Type } from '@/report/models/disaster.model';
+import { BaseDisaster, Status, Subtype, Type } from '@/report/models/disaster.model';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, effect, inject, input } from '@angular/core';
@@ -42,13 +43,14 @@ import {
     Location,
     AffectedPeople,
     ImagesCarousel,
+    EventPreview,
     RouterModule,
   ],
   templateUrl: './detailed.html',
   styles: ``,
 })
 export class Detailed {
-  private readonly disasterApi = inject(DisasterApi);
+  private readonly disasterApi = inject(ReportApi);
   private readonly alertStore = inject(AlertStore);
   private readonly router = inject(Router);
 
@@ -92,6 +94,17 @@ export class Detailed {
       FAMINE: WheatOff,
     };
     return iconMap[subtype] || TriangleAlert;
+  }
+
+  getStatus(status: Status): string {
+    switch (status) {
+      case 'ACTIVE':
+        return 'Activo';
+      case 'MONITORING':
+        return 'En seguimiento';
+      case 'FINISHED':
+        return 'Terminado';
+    }
   }
 
   getType(type: Type): string {

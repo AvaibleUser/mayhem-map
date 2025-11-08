@@ -1,4 +1,4 @@
-import { GeneralDisaster, Subtype, Type } from '@/report/models/disaster.model';
+import { GeneralDisaster, Status, Subtype, Type } from '@/report/models/disaster.model';
 import { CommonModule } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterModule } from '@angular/router';
@@ -15,7 +15,7 @@ import {
   Swords,
   TriangleAlert,
   Waves,
-  WheatOff
+  WheatOff,
 } from 'lucide-angular';
 
 @Component({
@@ -42,6 +42,17 @@ export class DisasterCard {
       FAMINE: WheatOff,
     };
     return iconMap[subtype] || TriangleAlert;
+  }
+
+  getStatus(status: Status): string {
+    switch (status) {
+      case 'ACTIVE':
+        return 'Activo';
+      case 'MONITORING':
+        return 'En seguimiento';
+      case 'FINISHED':
+        return 'Terminado';
+    }
   }
 
   getType(type: Type): string {

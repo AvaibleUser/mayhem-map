@@ -7,6 +7,9 @@ export const jwtConfig = {
   publicKey: readFile("./resources/certs/public-key.pem", {
     encoding: "utf-8",
   }),
+  privateKey: readFile("./resources/certs/private-key.pem", {
+    encoding: "utf-8",
+  }),
   alg: "RS256" as const,
 };
 

@@ -29,10 +29,13 @@ export class Geometry<T extends { [K in keyof T]: AbstractControl<any> }>
   readonly map = viewChild.required<ElementRef<HTMLDivElement>>('map');
   readonly errors = computed(() => {
     const { type, coordinates } = this.geometry();
+    if (coordinates.length === 0) {
+      return this.config().required ? { required: true } : null;
+    }
     switch (type) {
       case 'Point':
         if (coordinates.length !== 2) {
-          return { required: true };
+          return { minlength: { requiredLength: 2 } };
         }
         break;
 
@@ -44,7 +47,7 @@ export class Geometry<T extends { [K in keyof T]: AbstractControl<any> }>
           !Array.isArray(inner[0]) ||
           inner.some((c) => c.length !== 2)
         ) {
-          return { required: true };
+          return { minlength: { requiredLength: 2 } };
         }
         break;
     }

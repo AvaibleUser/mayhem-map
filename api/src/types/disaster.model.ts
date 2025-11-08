@@ -1,4 +1,4 @@
-import { Enum, pageable, values } from "@/types/util.model";
+import { Enum, geometry, pageable, values } from "@/types/util.model";
 import { ObjectId } from "mongoose";
 import * as z from "zod";
 
@@ -214,16 +214,7 @@ export const addLocation = z.object({
   country: z.string(),
   region: z.string().optional(),
   city: z.string().optional(),
-  geometry: z.discriminatedUnion("type", [
-    z.object({
-      type: z.literal("Point"),
-      coordinates: z.array(z.number()).min(2).max(2),
-    }),
-    z.object({
-      type: z.literal("Polygon"),
-      coordinates: z.array(z.array(z.array(z.number()).min(2).max(2)).min(3)),
-    }),
-  ]),
+  geometry,
 });
 
 export type AddLocation = z.infer<typeof addLocation>;

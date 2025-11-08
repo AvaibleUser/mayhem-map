@@ -1,4 +1,4 @@
-import { DisasterApi } from '@/report/api/report-api';
+import { ReportApi } from '@/report/api/report-api';
 import { DisasterCard } from '@/report/components/disaster-card/disaster-card';
 import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
@@ -13,7 +13,7 @@ import { LucideAngularModule } from 'lucide-angular';
   styles: ``,
 })
 export class Disasters {
-  private readonly disasterApi = inject(DisasterApi);
+  private readonly disasterApi = inject(ReportApi);
 
   readonly card = DisasterCard;
   readonly noContent = 'No hay desastres publicados';

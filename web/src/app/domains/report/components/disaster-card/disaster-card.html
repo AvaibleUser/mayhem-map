@@ -4,19 +4,19 @@
   class="card bg-base-300/60 shadow-xl hover:shadow-2xl transition-all duration-300 border border-base-300 h-full flex flex-col"
 >
   <header class="px-6 pt-6 pb-4 border-b border-white/40">
-    <div class="flex justify-between items-start gap-2 mb-2">
+    <div class="flex justify-between items-center gap-2 mb-2">
       <h2 class="card-title text-lg font-semibold text-base-content truncate flex-1">
         {{ disaster.name || 'Desastre sin nombrar' }}
       </h2>
       <span
-        class="badge badge-lg badge-outline whitespace-nowrap"
+        class="badge badge-outline whitespace-nowrap"
         [ngClass]="{
           'badge-error animate-pulse': disaster.status === 'ACTIVE',
           'badge-warning': disaster.status === 'MONITORING',
-          'badge-success': disaster.status === 'FINISHED'
+          'badge-success': disaster.status === 'FINISHED',
         }"
       >
-        {{ disaster.status }}
+        {{ getStatus(disaster.status) | uppercase }}
       </span>
     </div>
     <p class="text-sm text-base-content/70 line-clamp-2">{{ disaster.description }}</p>
@@ -43,10 +43,10 @@
 
     <div class="flex items-center gap-3 text-sm mb-6">
       <i-lucide [img]="Calendar" size="24" class="text-base-content/60" />
-      <span class="text-base-content/70">{{ disaster.startDate | date : 'mediumDate' }}</span>
+      <span class="text-base-content/70">{{ disaster.startDate | date: 'mediumDate' }}</span>
       <span class="text-base-content/40 mx-1">•</span>
       <span class="text-base-content/70" [class.text-error]="!disaster.endDate">
-        {{ disaster.endDate ? (disaster.endDate | date : 'mediumDate') : 'Al día de hoy' }}
+        {{ disaster.endDate ? (disaster.endDate | date: 'mediumDate') : 'Al día de hoy' }}
       </span>
     </div>
 

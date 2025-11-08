@@ -1,4 +1,4 @@
-import { DisasterApi } from '@/report/api/report-api';
+import { ReportApi } from '@/report/api/report-api';
 import { DisasterPopup } from '@/report/components/disaster-popup/disaster-popup';
 import { Filter } from '@/report/models/disaster.model';
 import { filterSchema } from '@/report/pages/global/global.schema';
@@ -42,7 +42,7 @@ export class Global implements AfterViewInit {
   private readonly injector = inject(EnvironmentInjector);
   private readonly appRef = inject(ApplicationRef);
   private readonly formBuilder = inject(FormBuilder);
-  private readonly disasterApi = inject(DisasterApi);
+  private readonly disasterApi = inject(ReportApi);
   private readonly alertStore = inject(AlertStore);
   private readonly router = inject(Router);
 

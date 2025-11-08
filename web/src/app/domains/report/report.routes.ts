@@ -1,3 +1,4 @@
+import { followUpPages } from '@/follow-up/follow-up.routes';
 import { Routes } from '@angular/router';
 
 const pages: Routes = [
@@ -43,7 +44,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    children: pages,
+    children: pages.concat(followUpPages),
   },
   {
     path: '**',

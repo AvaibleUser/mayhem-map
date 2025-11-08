@@ -14,7 +14,7 @@ import { Page, Pageable } from '@shared/models/pageable.model';
 @Injectable({
   providedIn: 'root',
 })
-export class DisasterApi {
+export class ReportApi {
   private readonly api = environment.apiUrl;
   private readonly http = inject(HttpClient);
 
@@ -67,6 +67,6 @@ export class DisasterApi {
   }
 
   addImage(id: string, image: FormData) {
-    return this.http.patch(`${this.api}/disasters/${id}/images`, image);
+    return this.http.patch<BaseDisaster>(`${this.api}/disasters/${id}/images`, image);
   }
 }

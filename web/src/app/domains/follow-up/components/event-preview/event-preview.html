@@ -1,0 +1,92 @@
+@let disaster = disasterId();
+@let max = maxEvents();
+
+<div class="bg-base-300/80 rounded-xl shadow-sm p-6 border border-white/40">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-xl font-semibold text-base-content flex items-center gap-2">
+      <i-lucide [img]="Clock" size="24" class="text-ctp-blue" />
+      Cronología de Eventos
+    </h2>
+
+    <a
+      [routerLink]="['/disasters', disaster, 'events']"
+      class="btn btn-sm btn-ghost gap-2 text-ctp-blue"
+    >
+      Gestionar
+      <i-lucide [img]="ArrowRight" size="16" />
+    </a>
+  </div>
+
+  @if (events.length === 0) {
+    <div class="text-center py-8 text-base-content/50">
+      <i-lucide [img]="Calendar" size="32" class="mx-auto mb-2 opacity-50" />
+      <p>No hay eventos registrados</p>
+    </div>
+  } @else {
+    <div class="space-y-4">
+      @for (event of events.slice(0, max); track event._id; let last = $last) {
+        <div class="flex gap-4 group">
+          @if (!last) {
+            <div class="flex flex-col items-center">
+              <div
+                class="w-8 h-8 rounded-full bg-ctp-blue/20 flex items-center justify-center border-2 border-ctp-blue"
+              >
+                <i-lucide [img]="getTypeIcon(event.type)" size="14" class="text-ctp-blue" />
+              </div>
+              <div class="w-0.5 h-full bg-ctp-blue/30 mt-2"></div>
+            </div>
+          } @else {
+            <div
+              class="w-8 h-8 rounded-full bg-ctp-blue/20 flex items-center justify-center border-2 border-ctp-blue"
+            >
+              <i-lucide [img]="getTypeIcon(event.type)" size="14" class="text-ctp-blue" />
+            </div>
+          }
+
+          <div
+            class="flex-1 bg-ctp-surface0/50 rounded-lg p-4 border border-base-300 group-hover:border-ctp-blue/30 transition-colors"
+          >
+            <div class="flex justify-between items-start mb-2">
+              <div class="flex items-center gap-3">
+                <span
+                  class="badge badge-sm"
+                  [ngClass]="{
+                    'badge-success': event.severity === 'LOW',
+                    'badge-warning': event.severity === 'MEDIUM',
+                    'badge-error': event.severity === 'HIGH' || event.severity === 'CRITICAL',
+                    'animate-pulse': event.severity === 'CRITICAL',
+                  }"
+                >
+                  {{ getSeverityText(event.severity) }}
+                </span>
+                <span class="badge badge-sm badge-outline bg-ctp-surface0">
+                  {{ getTypeText(event.type) }}
+                </span>
+              </div>
+              <span class="text-sm text-base-content/70">
+                {{ event.date | date: 'mediumDate' }}
+              </span>
+            </div>
+
+            <h3 class="font-semibold text-base-content mb-2">{{ event.title }}</h3>
+            <p class="text-sm text-base-content/70 mb-3 line-clamp-2">{{ event.description }}</p>
+
+            @if (getAffectedPeopleSummary(event.affectedPeople)) {
+              <div class="flex items-center gap-2 text-xs text-base-content/60 mb-2">
+                <i-lucide [img]="Users" size="12" />
+                <span>{{ getAffectedPeopleSummary(event.affectedPeople) }}</span>
+              </div>
+            }
+
+            @if (event.images && event.images.length > 0) {
+              <div class="flex items-center gap-2 text-xs text-base-content/60">
+                <i-lucide [img]="Image" size="12" />
+                <span>{{ event.images.length }} imagen(es)</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

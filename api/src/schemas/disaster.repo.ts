@@ -13,19 +13,14 @@ import {
   types,
   War,
 } from "@/types/disaster.model";
-import { values } from "@/types/util.model";
+import { geometrySchema, values } from "@/types/util.model";
 import { Document, model, ObjectId, Schema } from "mongoose";
-
-const geometry = new Schema({
-  type: { type: String, enum: ["Point", "Polygon"] },
-  coordinates: { type: Schema.Types.Mixed },
-});
 
 const location = new Schema<Location>({
   country: String,
   region: String,
   city: String,
-  geometry: { type: geometry },
+  geometry: { type: geometrySchema },
 });
 
 const disasterSchema = new Schema<Disaster & Document<ObjectId>>(

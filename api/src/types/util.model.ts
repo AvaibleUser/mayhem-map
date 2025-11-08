@@ -1,7 +1,7 @@
 import { Role } from "@/types/user.model";
 import { JwtVariables } from "hono/jwt";
 import { JWTPayload } from "hono/utils/jwt/types";
-import { ObjectId } from "mongoose";
+import { ObjectId, Schema } from "mongoose";
 import * as z from "zod";
 
 export type Enum<T> = T[keyof T];
@@ -56,3 +56,19 @@ export const file = (filename: string, multiple: boolean = false) =>
   z.object({
     [filename]: multiple ? z.array(z.instanceof(File)) : z.instanceof(File),
   });
+
+export const geometrySchema = new Schema({
+  type: { type: String, enum: ["Point", "Polygon"] },
+  coordinates: { type: Schema.Types.Mixed },
+});
+
+export const geometry = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("Point"),
+    coordinates: z.array(z.number()).min(2).max(2),
+  }),
+  z.object({
+    type: z.literal("Polygon"),
+    coordinates: z.array(z.array(z.array(z.number()).min(2).max(2)).min(4)),
+  }),
+]);
