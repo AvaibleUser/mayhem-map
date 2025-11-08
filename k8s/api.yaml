@@ -66,6 +66,12 @@ spec:
                   name: ext-secret
                   key: gcv-key-filename
 
+            - name: CNL_KEY_FILENAME
+              valueFrom:
+                secretKeyRef:
+                  name: ext-secret
+                  key: cnl-key-filename
+
 ---
 apiVersion: v1
 kind: Service

@@ -5,6 +5,7 @@
     "build": "bun build src/index.ts --compile --outfile dist/mayhem-map"
   },
   "dependencies": {
+    "@google-cloud/language": "^7.2.1",
     "@google-cloud/storage": "^7.17.2",
     "@google-cloud/vision": "^5.3.4",
     "@hono/zod-validator": "^0.7.4",

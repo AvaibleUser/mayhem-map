@@ -1,3 +1,4 @@
+import { analyzeText } from "@/integrations/gcp-language";
 import { alertRepo } from "@/schemas/alert.repo";
 import { AddAlert, AlertModel } from "@/types/alert.model";
 import { NotFoundException } from "@/types/exception.model";
@@ -20,6 +21,9 @@ async function find(
 }
 
 async function add(disasterId: ObjectId, alert: AddAlert): Promise<AlertModel> {
+  const analysis = await analyzeText(alert.content.text);
+  console.log(analysis);
+
   const newAlert = await alertRepo.create({
     ...alert,
     disaster: disasterId,
@@ -32,9 +36,23 @@ async function update(
   id: ObjectId,
   alert: AddAlert
 ): Promise<AlertModel> {
+  const status = await analyzeText(alert.content.text);
+
   const updatedAlert = await alertRepo.findOneAndUpdate(
     { _id: id, disaster: disasterId },
-    alert,
+    { ...alert, status: { ...status, verified: false } },
+    { new: true }
+  );
+  if (!updatedAlert) {
+    throw new NotFoundException("El evento no se ha encontrado");
+  }
+  return updatedAlert.toObject();
+}
+
+async function verify(disasterId: ObjectId, id: ObjectId): Promise<AlertModel> {
+  const updatedAlert = await alertRepo.findOneAndUpdate(
+    { _id: id, disaster: disasterId },
+    { "status.verified": true },
     { new: true }
   );
   if (!updatedAlert) {
@@ -47,4 +65,4 @@ async function remove(disasterId: ObjectId, id: ObjectId): Promise<void> {
   await alertRepo.findByIdAndDelete({ _id: id, disaster: disasterId });
 }
 
-export const alertController = { findAll, find, add, update, remove };
+export const alertController = { findAll, find, add, update, verify, remove };

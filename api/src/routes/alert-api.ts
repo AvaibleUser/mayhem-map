@@ -43,6 +43,16 @@ alertsApi.put(
   }
 );
 
+alertsApi.patch(
+  "/:alertId/verify",
+  id({ disasterId: "oid", alertId: "oid" }),
+  async (c) => {
+    const { disasterId, alertId } = c.req.valid("param");
+    const newAlert = await alertController.verify(disasterId, alertId);
+    return c.json(newAlert);
+  }
+);
+
 alertsApi.delete(
   "/:alertId",
   id({ disasterId: "oid", alertId: "oid" }),
