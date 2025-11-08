@@ -60,6 +60,7 @@ export class AlertsPreview {
 
     if (status.verified) {
       badges.push({
+        type: 'verified',
         icon: CircleCheck,
         text: 'Verificado',
       });
@@ -67,6 +68,7 @@ export class AlertsPreview {
 
     if (status.sensitive) {
       badges.push({
+        type: 'sensitive',
         icon: EyeOff,
         text: 'Contenido sensible',
       });
@@ -74,6 +76,7 @@ export class AlertsPreview {
 
     if (status.inappropriate) {
       badges.push({
+        type: 'inappropriate',
         icon: Flag,
         text: 'Inapropiado',
       });

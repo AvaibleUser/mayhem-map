@@ -32,14 +32,14 @@
           <div class="flex flex-wrap gap-2 mb-3">
             @for (badge of getStatusBadges(alert.status); track badge.text) {
               <span
-                class="badge badge-sm gap-1"
+                class="badge gap-2"
                 [ngClass]="{
-                  'badge-success': alert.status.verified,
-                  'badge-warning': alert.status.sensitive,
-                  'badge-error': alert.status.inappropriate,
+                  'badge-success': badge.type === 'verified',
+                  'badge-warning': badge.type === 'sensitive',
+                  'badge-error': badge.type === 'inappropriate',
                 }"
               >
-                <i-lucide [img]="badge.icon" size="12" />
+                <i-lucide [img]="badge.icon" size="14" />
                 {{ badge.text }}
               </span>
             }

@@ -26,6 +26,13 @@ export class CollaborativeApi {
     return this.http.put<AlertInfo>(`${this.api}/disasters/${disasterId}/alerts/${alertId}`, alert);
   }
 
+  verifyAlert(disasterId: string, alertId: string) {
+    return this.http.patch<AlertInfo>(
+      `${this.api}/disasters/${disasterId}/alerts/${alertId}/verify`,
+      {},
+    );
+  }
+
   deleteAlert(disasterId: string, alertId: string) {
     return this.http.delete<void>(`${this.api}/disasters/${disasterId}/alerts/${alertId}`);
   }

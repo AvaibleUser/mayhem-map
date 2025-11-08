@@ -16,7 +16,7 @@ import {
   Image,
   LucideAngularModule,
   MapPin,
-  Pencil,
+  ShieldCheck,
   Trash2,
   TriangleAlert,
 } from 'lucide-angular';
@@ -34,7 +34,7 @@ export class Alert {
 
   readonly ArrowLeft = ArrowLeft;
   readonly Add = GitBranchPlus;
-  readonly Edit = Pencil;
+  readonly Verify = ShieldCheck;
   readonly Delete = Trash2;
   readonly Alert = TriangleAlert;
   readonly Filter = Funnel;
@@ -75,6 +75,7 @@ export class Alert {
 
     if (status.verified) {
       badges.push({
+        type: 'verified',
         icon: CircleCheck,
         text: 'Verificado',
       });
@@ -82,6 +83,7 @@ export class Alert {
 
     if (status.sensitive) {
       badges.push({
+        type: 'sensitive',
         icon: EyeOff,
         text: 'Contenido sensible',
       });
@@ -89,6 +91,7 @@ export class Alert {
 
     if (status.inappropriate) {
       badges.push({
+        type: 'inappropriate',
         icon: Flag,
         text: 'Inapropiado',
       });
@@ -110,6 +113,33 @@ export class Alert {
       default:
         return this.alerts;
     }
+  }
+
+  verifyAlert(id: string) {
+    this.alertStore.addAlert({
+      message: 'Estas seguro de verificar la alerta?',
+      type: 'success',
+      accept: () => {
+        this.waiting.set(true);
+        this.alertApi.verifyAlert(this.disasterId(), id).subscribe({
+          next: () => {
+            this.alertStore.addAlert({
+              message: 'Alerta verificada correctamente',
+              type: 'success',
+            });
+            this.waiting.set(false);
+          },
+          error: (error: HttpErrorResponse) => {
+            console.error(error);
+            this.alertStore.addAlert({
+              type: 'error',
+              message: 'Error al verificar la alerta',
+            });
+            this.waiting.set(false);
+          },
+        });
+      },
+    });
   }
 
   removeAlert(id: string) {

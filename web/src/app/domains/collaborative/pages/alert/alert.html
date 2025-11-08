@@ -80,15 +80,15 @@
       <div class="space-y-6">
         @for (alert of alerts; track alert._id) {
           <div class="bg-base-300/80 rounded-xl p-6 border border-white/40">
-            <div class="flex items-center justify-between gap-4">
-              <div class="flex flex-wrap gap-2 mb-4">
+            <div class="flex items-center justify-between gap-4 mb-4">
+              <div class="flex flex-wrap gap-2">
                 @for (badge of getStatusBadges(alert.status); track badge.text) {
                   <span
-                    class="badge badge-lg gap-2"
+                    class="badge gap-2"
                     [ngClass]="{
-                      'badge-success': alert.status.verified,
-                      'badge-warning': alert.status.sensitive,
-                      'badge-error': alert.status.inappropriate,
+                      'badge-success': badge.type === 'verified',
+                      'badge-warning': badge.type === 'sensitive',
+                      'badge-error': badge.type === 'inappropriate',
                     }"
                   >
                     <i-lucide [img]="badge.icon" size="14" />
@@ -98,13 +98,12 @@
               </div>
 
               <div class="flex items-center gap-2">
-                <a
-                  class="btn btn-xs btn-warning btn-soft"
-                  [routerLink]="['/report', disasterId(), 'alerts', alert._id]"
-                >
-                  <i-lucide [img]="Edit" size="14" />
-                  Editar
-                </a>
+                @if (!alert.status.verified) {
+                  <button class="btn btn-xs btn-success btn-soft" (click)="verifyAlert(alert._id)">
+                    <i-lucide [img]="Verify" size="14" />
+                    Verificar
+                  </button>
+                }
 
                 <button class="btn btn-xs btn-error btn-soft" (click)="removeAlert(alert._id)">
                   <i-lucide [img]="Delete" size="14" />
