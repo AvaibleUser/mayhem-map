@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mayhem-web-deployment
+  labels:
+    app: mayhem-web
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mayhem-web
+
+  template:
+    metadata:
+      labels:
+        app: mayhem-web
+
+    spec:
+      containers:
+        - name: mayhem-web
+          image: rockspringa/mayhem-map:web-latest
+          ports:
+            - containerPort: 80
+
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "500m"
+            limits:
+              memory: "512Mi"
+              cpu: "0.5"
+
+          env:
+            - name: API_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: api-config
+                  key: api-url
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mayhem-web-service
+
+spec:
+  type: LoadBalancer
+  selector:
+    app: mayhem-web
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+      nodePort: 30200

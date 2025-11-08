@@ -1,3 +1,3 @@
 export const environment = {
-  apiUrl: '',
+  apiUrl: (window as any)['env'].API_URL as string,
 };

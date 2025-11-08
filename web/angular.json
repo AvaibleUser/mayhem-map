@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "zipbomb": {
+    "mayhem-map": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -39,6 +39,9 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "allowedCommonJsDependencies": [
+              "leaflet"
+            ],
             "browser": "src/main.ts",
             "polyfills": [
               "zone.js"
@@ -68,7 +71,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -96,10 +99,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "zipbomb:build:production"
+              "buildTarget": "mayhem-map:build:production"
             },
             "development": {
-              "buildTarget": "zipbomb:build:development"
+              "buildTarget": "mayhem-map:build:development"
             }
           },
           "defaultConfiguration": "development"

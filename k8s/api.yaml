@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mayhem-api-deployment
+  labels:
+    app: mayhem-api
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mayhem-api
+
+  template:
+    metadata:
+      labels:
+        app: mayhem-api
+
+    spec:
+      containers:
+        - name: mayhem-api
+          image: rockspringa/mayhem-map:api-latest
+          ports:
+            - containerPort: 3000
+
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "500m"
+            limits:
+              memory: "512Mi"
+              cpu: "0.5"
+
+          env:
+            - name: MONGO_URI
+              valueFrom:
+                secretKeyRef:
+                  name: ext-secret
+                  key: mongo-uri
+
+            - name: GCP_PROJECT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ext-secret
+                  key: gcp-project-id
+
+            - name: GCS_BUCKET
+              valueFrom:
+                secretKeyRef:
+                  name: ext-secret
+                  key: gcs-bucket
+            - name: GCS_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: ext-secret
+                  key: gcs-endpoint
+            - name: GCS_KEY_FILENAME
+              valueFrom:
+                secretKeyRef:
+                  name: ext-secret
+                  key: gcs-key-filename
+
+            - name: GCV_KEY_FILENAME
+              valueFrom:
+                secretKeyRef:
+                  name: ext-secret
+                  key: gcv-key-filename
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mayhem-api-service
+
+spec:
+  type: LoadBalancer
+  selector:
+    app: mayhem-api
+
+  ports:
+    - protocol: TCP
+      port: 3000
+      targetPort: 3000
+      nodePort: 30100
