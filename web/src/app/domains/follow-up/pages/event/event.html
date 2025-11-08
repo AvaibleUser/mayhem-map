@@ -135,6 +135,22 @@
                 </div>
               }
 
+              @if (event.geometry) {
+                <div class="mb-4">
+                  <h4
+                    class="text-sm font-semibold text-base-content/70 mb-2 flex items-center gap-2"
+                  >
+                    <i-lucide [img]="MapPin" size="16" />
+                    Ubicación del Evento
+                  </h4>
+                  <div
+                    class="h-64 bg-base-200 rounded-lg overflow-hidden flex items-center justify-center border border-base-300"
+                  >
+                    <app-map [geometry]="event.geometry" class="contents" />
+                  </div>
+                </div>
+              }
+
               @if (event.images && event.images.length > 0) {
                 <div class="mb-4">
                   <h4

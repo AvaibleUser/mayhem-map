@@ -1,3 +1,4 @@
+import { collaborativePages } from '@/collaborative/collaborative.routes';
 import { followUpPages } from '@/follow-up/follow-up.routes';
 import { Routes } from '@angular/router';
 
@@ -44,7 +45,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    children: pages.concat(followUpPages),
+    children: pages.concat(followUpPages).concat(collaborativePages),
   },
   {
     path: '**',

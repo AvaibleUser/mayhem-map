@@ -1,0 +1,77 @@
+@let disaster = disasterId();
+@let max = maxAlerts();
+
+<div class="bg-base-300/80 rounded-xl shadow-sm p-6 border border-white/40">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-xl font-semibold text-base-content flex items-center gap-2">
+      <i-lucide [img]="Alert" size="24" class="text-warning" />
+      Alertas e Información Ciudadana
+    </h2>
+
+    <a
+      [routerLink]="['/disasters', disaster, 'alerts']"
+      class="btn btn-sm btn-ghost gap-2 text-warning"
+    >
+      Gestionar
+      <i-lucide [img]="ArrowRight" size="16" />
+    </a>
+  </div>
+
+  @if (alerts.length === 0) {
+    <div class="text-center py-8 text-base-content/50">
+      <i-lucide [img]="Message" size="32" class="mx-auto mb-2 opacity-50" />
+      <p>No hay alertas ciudadanas</p>
+      <p class="text-sm mt-1">La información de testigos aparecerá aquí</p>
+    </div>
+  } @else {
+    <div class="space-y-4">
+      @for (alert of alerts.slice(0, max); track alert._id) {
+        <div
+          class="bg-ctp-surface0/50 rounded-lg p-4 border border-base-300 hover:border-warning/30 transition-colors"
+        >
+          <div class="flex flex-wrap gap-2 mb-3">
+            @for (badge of getStatusBadges(alert.status); track badge.text) {
+              <span
+                class="badge badge-sm gap-1"
+                [ngClass]="{
+                  'badge-success': alert.status.verified,
+                  'badge-warning': alert.status.sensitive,
+                  'badge-error': alert.status.inappropriate,
+                }"
+              >
+                <i-lucide [img]="badge.icon" size="12" />
+                {{ badge.text }}
+              </span>
+            }
+          </div>
+
+          <p class="text-base-content mb-3 text-ellipsis">{{ alert.content.text }}</p>
+
+          <div class="flex items-center justify-between text-xs text-base-content/60">
+            <div class="flex items-center gap-4">
+              @if (alert.content.geometry) {
+                <div class="flex items-center gap-1">
+                  <i-lucide [img]="MapPin" size="12" />
+                  <span>Con ubicación</span>
+                </div>
+              }
+
+              @if (alert.content.media && alert.content.media.length > 0) {
+                <div class="flex items-center gap-1">
+                  <i-lucide [img]="Image" size="12" />
+                  <span>{{ alert.content.media.length }} archivo(s)</span>
+                </div>
+              }
+
+              <span>{{ alert.createdAt | date: 'mediumDate' }}</span>
+            </div>
+
+            @if (alert.status.inappropriate && alert.status.reason) {
+              <span class="text-error text-xs">Motivo: {{ alert.status.reason }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

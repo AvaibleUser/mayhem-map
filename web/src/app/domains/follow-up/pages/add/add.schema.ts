@@ -1,28 +1,5 @@
 import { GroupFieldConfig } from '@shared/models/field.model';
 
-// export interface Event {
-//   _id: string;
-//   disaster: string;
-//   date: Date;
-//   title: string;
-//   description: string;
-//   geometry?: {
-//     type: 'Point' | 'Polygon';
-//     coordinates: [number, number] | [[number, number][]];
-//   };
-//   type: Type;
-//   severity: Severity;
-//   affectedPeople?: {
-//     dead?: number;
-//     injured?: number;
-//     displaced?: number;
-//   };
-//   images?: string[];
-//   sources?: string[];
-//   createdAt: Date;
-//   createdBy: string;
-// }
-
 export const addSchema: GroupFieldConfig = {
   key: 'add',
   type: 'group',

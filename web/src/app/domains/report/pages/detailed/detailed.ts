@@ -1,3 +1,4 @@
+import { AlertsPreview } from '@/collaborative/components/alerts-preview/alerts-preview';
 import { EventPreview } from '@/follow-up/components/event-preview/event-preview';
 import { ReportApi } from '@/report/api/report-api';
 import { AffectedPeople } from '@/report/components/affected-people/affected-people';
@@ -44,6 +45,7 @@ import {
     AffectedPeople,
     ImagesCarousel,
     EventPreview,
+    AlertsPreview,
     RouterModule,
   ],
   templateUrl: './detailed.html',

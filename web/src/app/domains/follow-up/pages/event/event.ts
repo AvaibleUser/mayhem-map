@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
+import { Map } from '@shared/components/map/map';
 import { AlertStore } from '@shared/stores/alert-store';
 import {
   ArrowLeft,
@@ -13,6 +14,7 @@ import {
   Image,
   LucideAngularModule,
   LucideIconData,
+  MapPin,
   Package,
   Pencil,
   Search,
@@ -46,7 +48,7 @@ const types: Record<EventType, string> = {
 
 @Component({
   selector: 'follow-up-event',
-  imports: [CommonModule, LucideAngularModule, RouterModule],
+  imports: [CommonModule, LucideAngularModule, RouterModule, Map],
   templateUrl: './event.html',
   styles: ``,
 })
@@ -63,11 +65,12 @@ export class Event {
   readonly Search = Search;
   readonly Image = Image;
   readonly Users = Users;
+  readonly MapPin = MapPin;
 
   readonly disasterId = input.required<string>();
+  readonly waiting = signal(false);
 
   events: EventInfo[] = [];
-  waiting = signal(false);
 
   constructor() {
     effect(() => {

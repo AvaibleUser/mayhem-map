@@ -1,8 +1,8 @@
 @if (disaster) {
   <div class="bg-base-100 py-12">
-    <div class="container mx-auto xl:max-w-6xl 2xl:max-w-7xl">
+    <div class="container mx-auto xl:max-w-6xl 2xl:max-w-7xl flex flex-col gap-6">
       <div class="flex justify-between items-center">
-        <h1 class="text-5xl font-bold font-serif mb-4">
+        <h1 class="text-5xl font-bold font-serif">
           {{ disaster.name || 'Desastre sin nombrar' }}
         </h1>
 
@@ -25,9 +25,9 @@
         </div>
       </div>
 
-      <p class="text-xl text-base-content/70 mb-4">{{ disaster.description }}</p>
+      <p class="text-xl text-base-content/70">{{ disaster.description }}</p>
 
-      <div class="flex items-center justify-between gap-3 text-sm mb-8">
+      <div class="flex items-center justify-between gap-3 text-sm">
         <div class="flex items-center gap-3 text-sm">
           <i-lucide
             [img]="getDisasterIcon(disaster.subtype)"
@@ -54,7 +54,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <report-affected-people [affectedPeople]="disaster.affectedPeople || []" class="contents">
           <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id(), 'victims']">
             <i-lucide [img]="AddPeople" size="16" />
@@ -84,7 +84,11 @@
         "
       />
 
-      <follow-up-event-preview [disasterId]="disaster._id" />
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+        <follow-up-event-preview [disasterId]="disaster._id" class="contents" />
+
+        <collaborative-alerts-preview [disasterId]="disaster._id" class="contents" />
+      </div>
     </div>
   </div>
 } @else {

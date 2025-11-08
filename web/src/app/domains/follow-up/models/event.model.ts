@@ -1,3 +1,4 @@
+import { Geo } from '@shared/models/location.model';
 import { Enum } from '@shared/models/util.model';
 
 export const type = {
@@ -27,10 +28,7 @@ export interface Event {
   date: Date;
   title: string;
   description: string;
-  geometry?: {
-    type: 'Point' | 'Polygon';
-    coordinates: [number, number] | [[number, number][]];
-  };
+  geometry?: Geo;
   type: Type;
   severity: Severity;
   affectedPeople?: {
