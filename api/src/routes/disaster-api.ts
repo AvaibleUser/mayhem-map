@@ -3,11 +3,10 @@ import { form, id, json, query } from "@/routes/middleware";
 import {
   addAffectedPeople,
   addDisaster,
-  addImage,
   addLocation,
   filter as disasterFilter,
 } from "@/types/disaster.model";
-import { App } from "@/types/util.model";
+import { addImage, App } from "@/types/util.model";
 import { Hono } from "hono";
 
 const affectedPeopleApi = new Hono<App>().basePath("/:id/affected-people");

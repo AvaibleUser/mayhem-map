@@ -15,7 +15,7 @@ export class RequestDataUtil {
         if (Array.isArray(value)) {
           value.forEach((item) => {
             const val = item instanceof File ? item : item.toString();
-            formData.append(`${key}`, val);
+            formData.append(key, val);
           });
           return;
         }

@@ -17,6 +17,20 @@ export const addSchema: GroupFieldConfig = {
           required: true,
         },
         { key: 'geometry', type: 'geometry', label: 'Coordenadas' },
+        {
+          key: 'media',
+          type: 'array',
+          label: 'Archivos',
+          itemConfig: {
+            key: 'media',
+            type: 'group',
+            label: '',
+            fields: [
+              { key: 'file', type: 'file', label: 'Archivo' },
+              { key: 'caption', type: 'text', label: 'Descripción' },
+            ],
+          },
+        },
       ],
     },
   ],

@@ -7,7 +7,7 @@ const alertSchema = new Schema<AlertModel & Document<ObjectId>>({
   content: {
     text: { type: String, required: true },
     geometry: { type: geometrySchema },
-    media: [String],
+    media: [{ caption: String, url: String }],
   },
   status: {
     verified: { type: Boolean, default: false },

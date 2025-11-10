@@ -15,7 +15,7 @@ const eventSchema = new Schema<EventModel & Document<ObjectId>>({
     injured: { type: Number, default: 0 },
     displaced: { type: Number, default: 0 },
   },
-  images: [String],
+  images: [{ url: String, caption: String }],
   sources: [String],
   createdAt: { type: Date, default: Date.now },
   createdBy: { type: Schema.Types.ObjectId, ref: "users", required: true },

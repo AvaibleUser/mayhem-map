@@ -11,7 +11,7 @@ export interface Alert {
       type: "Point" | "Polygon";
       coordinates: [number, number] | [number, number][][];
     };
-    media?: string[];
+    media?: { caption: string; url: string }[];
   };
   status: {
     verified: boolean;
@@ -27,7 +27,6 @@ export const addAlert = z.object({
   content: z.object({
     text: z.string(),
     geometry: geometry.optional().catch(() => undefined),
-    media: z.array(z.string()).optional(),
   }),
 });
 

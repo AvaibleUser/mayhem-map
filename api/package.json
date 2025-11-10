@@ -6,11 +6,12 @@
   },
   "dependencies": {
     "@google-cloud/language": "^7.2.1",
-    "@google-cloud/storage": "^7.17.2",
+    "@google-cloud/storage": "^7.17.3",
     "@google-cloud/vision": "^5.3.4",
     "@hono/zod-validator": "^0.7.4",
-    "hono": "^4.9.11",
-    "mongoose": "^8.19.1"
+    "google-auth-library": "^10.5.0",
+    "hono": "^4.10.4",
+    "mongoose": "^8.19.3"
   },
   "devDependencies": {
     "@types/bun": "latest"

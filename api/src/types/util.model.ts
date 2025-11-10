@@ -72,3 +72,10 @@ export const geometry = z.discriminatedUnion("type", [
     coordinates: z.array(z.array(z.array(z.number()).min(2).max(2)).min(4)),
   }),
 ]);
+
+export const addImage = z.object({
+  caption: z.string(),
+  file: z.instanceof(File),
+});
+
+export type AddImage = z.infer<typeof addImage>;

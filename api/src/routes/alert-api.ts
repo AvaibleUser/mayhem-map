@@ -1,7 +1,7 @@
 import { alertController } from "@/controllers/alert.controller";
-import { id, json } from "@/routes/middleware";
+import { form, id, json } from "@/routes/middleware";
 import { addAlert } from "@/types/alert.model";
-import { App } from "@/types/util.model";
+import { addImage, App } from "@/types/util.model";
 import { Hono } from "hono";
 
 export const alertsApi = new Hono<App>().basePath(
@@ -49,6 +49,18 @@ alertsApi.patch(
   async (c) => {
     const { disasterId, alertId } = c.req.valid("param");
     const newAlert = await alertController.verify(disasterId, alertId);
+    return c.json(newAlert);
+  }
+);
+
+alertsApi.patch(
+  "/:alertId/media",
+  id({ disasterId: "oid", alertId: "oid" }),
+  form(addImage),
+  async (c) => {
+    const { disasterId, alertId } = c.req.valid("param");
+    const media = c.req.valid("form");
+    const newAlert = await alertController.addImage(disasterId, alertId, media);
     return c.json(newAlert);
   }
 );

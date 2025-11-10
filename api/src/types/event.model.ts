@@ -40,7 +40,7 @@ export interface Event {
     injured?: number;
     displaced?: number;
   };
-  images?: string[];
+  images?: { url: string; caption?: string }[];
   sources?: string[];
   createdAt: Date;
   createdBy: ObjectId;

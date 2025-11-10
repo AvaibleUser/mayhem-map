@@ -12,6 +12,7 @@ import {
   Clock,
   ClockPlus,
   Image,
+  ImagePlus,
   LucideAngularModule,
   LucideIconData,
   MapPin,
@@ -61,6 +62,7 @@ export class Event {
   readonly Calendar = Calendar;
   readonly Add = ClockPlus;
   readonly Edit = Pencil;
+  readonly AddImage = ImagePlus;
   readonly Delete = Trash2;
   readonly Search = Search;
   readonly Image = Image;
@@ -132,6 +134,33 @@ export class Event {
             this.alertStore.addAlert({
               type: 'error',
               message: 'Error al eliminar el evento',
+            });
+            this.waiting.set(false);
+          },
+        });
+      },
+    });
+  }
+
+  removeImage(id: string, index: number) {
+    this.alertStore.addAlert({
+      message: 'Estas seguro de eliminar la imagen?',
+      type: 'error',
+      accept: () => {
+        this.waiting.set(true);
+        this.eventApi.deleteImage(this.disasterId(), id, index).subscribe({
+          next: () => {
+            this.alertStore.addAlert({
+              message: 'Imagen eliminada correctamente',
+              type: 'success',
+            });
+            this.waiting.set(false);
+          },
+          error: (error: HttpErrorResponse) => {
+            console.error(error);
+            this.alertStore.addAlert({
+              message: error.error.message,
+              type: 'error',
             });
             this.waiting.set(false);
           },

@@ -142,13 +142,20 @@
                     Archivos Adjuntos ({{ alert.content.media.length }})
                   </h4>
                   <div class="grid grid-cols-2 gap-2">
-                    @for (mediaUrl of alert.content.media; track mediaUrl; let i = $index) {
+                    @for (media of alert.content.media; track media.url; let i = $index) {
                       <div
-                        class="aspect-square bg-base-200 rounded border border-base-300 flex items-center justify-center"
+                        class="aspect-square rounded border border-base-300 flex flex-col items-center justify-center gap-2"
                       >
+                        <figure class="rounded-lg h-full overflow-hidden">
+                          <img
+                            [src]="media.url"
+                            [alt]="media.caption"
+                            class="w-full h-full object-cover"
+                          />
+                        </figure>
+
                         <div class="text-center text-base-content/50">
-                          <i-lucide [img]="Image" size="20" class="mx-auto mb-1" />
-                          <p class="text-xs">Archivo {{ i + 1 }}</p>
+                          <p class="text-xs">{{ media.caption }}</p>
                         </div>
                       </div>
                     }

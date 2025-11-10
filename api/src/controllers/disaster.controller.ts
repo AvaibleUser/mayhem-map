@@ -4,14 +4,13 @@ import { disasterRepo } from "@/schemas/disaster.repo";
 import {
   AddAffectedPeople,
   AddDisaster,
-  AddImage,
   AddLocation,
   Disaster,
   Filter as DisasterFilter,
   DisasterProjection,
 } from "@/types/disaster.model";
 import { NotFoundException } from "@/types/exception.model";
-import { Paged } from "@/types/util.model";
+import { AddImage, Paged } from "@/types/util.model";
 import { ObjectId } from "mongoose";
 
 export const disasterController = {
@@ -149,17 +148,18 @@ export const disasterController = {
   },
 
   removeImage: async (id: ObjectId, index: number): Promise<Disaster> => {
-    const updatedDisaster = await disasterRepo.findOneAndUpdate(
-      { _id: id, status: { $ne: "FINISHED" } },
-      { $pull: { images: { index } } },
-      { new: true }
-    );
-    if (!updatedDisaster) {
+    const disaster = await disasterRepo.findOne({
+      _id: id,
+      status: { $ne: "FINISHED" },
+    });
+    if (!disaster) {
       throw new NotFoundException(
         "El desastre no se ha encontrado o ya ha finalizado"
       );
     }
-    return updatedDisaster.toObject() satisfies Disaster;
+    disaster.images.splice(index, 1);
+    await disaster.save();
+    return disaster.toObject() satisfies Disaster;
   },
 
   addAffectedPeople: async (

@@ -26,6 +26,19 @@ export class FollowUpApi {
     return this.http.put<EventInfo>(`${this.api}/disasters/${disasterId}/events/${eventId}`, event);
   }
 
+  addImage(disasterId: string, id: string, image: FormData) {
+    return this.http.patch<EventInfo>(
+      `${this.api}/disasters/${disasterId}/events/${id}/images`,
+      image,
+    );
+  }
+
+  deleteImage(disasterId: string, eventId: string, index: number) {
+    return this.http.delete<void>(
+      `${this.api}/disasters/${disasterId}/events/${eventId}/images/${index}`,
+    );
+  }
+
   deleteEvent(disasterId: string, eventId: string) {
     return this.http.delete<void>(`${this.api}/disasters/${disasterId}/events/${eventId}`);
   }

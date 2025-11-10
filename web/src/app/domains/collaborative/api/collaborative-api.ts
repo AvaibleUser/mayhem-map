@@ -26,6 +26,13 @@ export class CollaborativeApi {
     return this.http.put<AlertInfo>(`${this.api}/disasters/${disasterId}/alerts/${alertId}`, alert);
   }
 
+  addMedia(disasterId: string, alertId: string, media: FormData) {
+    return this.http.patch<AlertInfo>(
+      `${this.api}/disasters/${disasterId}/alerts/${alertId}/media`,
+      media,
+    );
+  }
+
   verifyAlert(disasterId: string, alertId: string) {
     return this.http.patch<AlertInfo>(
       `${this.api}/disasters/${disasterId}/alerts/${alertId}/verify`,

@@ -1,8 +1,12 @@
+import { authClient } from "@/integrations/gcp-auth";
 import { LanguageServiceClient } from "@google-cloud/language";
 
 const client = new LanguageServiceClient({
-  projectId: process.env.GCP_PROJECT_ID,
-  keyFilename: process.env.CNL_KEY_FILENAME,
+  projectId: authClient.projectId!,
+  credentials: {
+    client_email: authClient.email,
+    private_key: authClient.key,
+  },
 });
 
 export async function analyzeText(content: string) {

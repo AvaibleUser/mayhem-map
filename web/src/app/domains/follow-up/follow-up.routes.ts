@@ -13,6 +13,10 @@ const pages: Routes = [
     path: 'report/:disasterId/events/:id',
     loadComponent: () => import('./pages/add/add').then((m) => m.Add),
   },
+  {
+    path: 'report/:disasterId/events/:id/evidence',
+    loadComponent: () => import('./pages/demonstrate/demonstrate').then((m) => m.Demonstrate),
+  },
 ];
 export const followUpPages = [...pages];
 

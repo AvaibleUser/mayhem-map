@@ -219,13 +219,6 @@ export const addLocation = z.object({
 
 export type AddLocation = z.infer<typeof addLocation>;
 
-export const addImage = z.object({
-  caption: z.string(),
-  file: z.instanceof(File),
-});
-
-export type AddImage = z.infer<typeof addImage>;
-
 export const addAffectedPeople = z.object({
   dead: z.number().optional(),
   injured: z.number().optional(),

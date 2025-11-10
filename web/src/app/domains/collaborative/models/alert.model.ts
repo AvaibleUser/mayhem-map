@@ -6,7 +6,10 @@ export interface Alert {
   content: {
     text: string;
     geometry?: Geo;
-    media?: string[];
+    media?: {
+      url: string;
+      caption?: string;
+    }[];
   };
   status: {
     verified: boolean;

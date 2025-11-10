@@ -1,7 +1,7 @@
 import { eventController } from "@/controllers/event.controller";
-import { id, json } from "@/routes/middleware";
+import { form, id, json } from "@/routes/middleware";
 import { addEvent } from "@/types/event.model";
-import { App } from "@/types/util.model";
+import { addImage, App } from "@/types/util.model";
 import { Hono } from "hono";
 
 export const eventsApi = new Hono<App>().basePath(
@@ -41,6 +41,32 @@ eventsApi.put(
     const { disasterId, eventId } = c.req.valid("param");
     const event = c.req.valid("json");
     const newEvent = await eventController.update(disasterId, eventId, event);
+    return c.json(newEvent);
+  }
+);
+
+eventsApi.patch(
+  "/:eventId/images",
+  id({ disasterId: "oid", eventId: "oid" }),
+  form(addImage),
+  async (c) => {
+    const { disasterId, eventId } = c.req.valid("param");
+    const image = c.req.valid("form");
+    const newEvent = await eventController.addImage(disasterId, eventId, image);
+    return c.json(newEvent);
+  }
+);
+
+eventsApi.delete(
+  "/:eventId/images/:index",
+  id({ disasterId: "oid", eventId: "oid", index: "number" }),
+  async (c) => {
+    const { disasterId, eventId, index } = c.req.valid("param");
+    const newEvent = await eventController.removeImage(
+      disasterId,
+      eventId,
+      index
+    );
     return c.json(newEvent);
   }
 );

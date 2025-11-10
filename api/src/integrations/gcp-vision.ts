@@ -1,3 +1,4 @@
+import { authClient } from "@/integrations/gcp-auth";
 import { Subtype } from "@/types/disaster.model";
 import { PreconditionFailedException } from "@/types/exception.model";
 import { ImageAnnotatorClient } from "@google-cloud/vision";
@@ -25,19 +26,28 @@ const keywords: Record<Subtype, string[]> = {
     "cannon",
     "combar vehicle",
   ],
-  GENOCIDE: ["crowd", "protest", "violence", "demonstration", "conflict", "collapse"],
+  GENOCIDE: [
+    "crowd",
+    "protest",
+    "violence",
+    "demonstration",
+    "conflict",
+    "collapse",
+  ],
   HUMAN_RIGHTS_VIOLATION: ["violence", "crime", "terrorism", "attack"],
   FAMINE: ["malnutrition", "poverty", "hunger", "thin", "emaciated"],
 };
 
 const client = new ImageAnnotatorClient({
-  projectId: process.env.GCP_PROJECT_ID,
-  keyFilename: process.env.GCV_KEY_FILENAME,
+  projectId: authClient.projectId!,
+  credentials: {
+    client_email: authClient.email,
+    private_key: authClient.key,
+  },
 });
 
-export async function detectImage<T extends ArrayBufferLike>(
-  image: Buffer<T>,
-  subtype: Subtype
+export async function detectSensible<T extends ArrayBufferLike>(
+  image: Buffer<T>
 ) {
   const [safeResult] = await client.safeSearchDetection(image);
   const sensible =
@@ -45,6 +55,18 @@ export async function detectImage<T extends ArrayBufferLike>(
       (acc, safety, _, arr) => (acc += safety / arr.length),
       0
     ) >= 0.5;
+  const reasons = Object.entries(safeResult.safeSearchAnnotation!)
+    .filter(([, score]) => score >= 0.5)
+    .map(([reason]) => reason);
+
+  return { sensible, reasons };
+}
+
+export async function detectImage<T extends ArrayBufferLike>(
+  image: Buffer<T>,
+  subtype: Subtype
+) {
+  const { sensible } = await detectSensible(image);
 
   const [labelResult] = await client.labelDetection(image);
   const labels = labelResult

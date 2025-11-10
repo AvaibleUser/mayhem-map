@@ -7,6 +7,8 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Group } from '@shared/components/field/group/group';
 import { AlertStore } from '@shared/stores/alert-store';
+import { RequestDataUtil } from '@shared/utils/request-data-util';
+import { defaultIfEmpty, forkJoin } from 'rxjs';
 
 @Component({
   selector: 'collaborative-add',
@@ -19,6 +21,7 @@ export class Add {
   private readonly alertApi = inject(CollaborativeApi);
   private readonly alertStore = inject(AlertStore);
   private readonly router = inject(Router);
+  private readonly utils = inject(RequestDataUtil);
 
   readonly disasterId = input.required<string>();
   readonly id = input<string>();
@@ -63,21 +66,25 @@ export class Add {
     }
 
     const alert = this.addForm.getRawValue() as AddAlert;
+
+    const media = (alert.content.media || []) as any[];
+    delete alert.content.media;
+
     const disasterId = this.disasterId();
     const id = this.id();
     const action = id
       ? this.alertApi.updateAlert(disasterId, id, alert)
       : this.alertApi.createAlert(disasterId, alert);
+
     action.subscribe({
       next: (newAlert) => {
         this.alertStore.addAlert({
           message: this.id() ? 'Alerta actualizada correctamente' : 'Alerta creada correctamente',
           type: 'success',
         });
-        this.waiting = false;
-        this.router.navigate(['/disasters', newAlert.disaster, 'alerts']);
+        this.addMedia(disasterId, newAlert._id, media);
       },
-      error: (error) => {
+      error: (error: HttpErrorResponse) => {
         console.error(error);
         this.alertStore.addAlert({
           message: error.error.message,
@@ -86,5 +93,39 @@ export class Add {
         this.waiting = false;
       },
     });
+  }
+
+  addMedia(disasterId: string, alertId: string, media: any[]) {
+    const requests = media
+      .filter((m) => m.file && m.caption)
+      .map((m) => this.utils.toFormData(m))
+      .map((m) => this.alertApi.addMedia(disasterId, alertId, m));
+
+    forkJoin(requests)
+      .pipe(defaultIfEmpty([]))
+      .subscribe({
+        next: (alerts) => {
+          if (alerts.length === 0) {
+            this.waiting = false;
+            this.router.navigate(['/disasters', disasterId, 'alerts']);
+            return;
+          }
+          this.alertStore.addAlert({
+            message: 'Imágenes agregadas correctamente',
+            type: 'success',
+          });
+          this.waiting = false;
+          this.router.navigate(['/disasters', disasterId, 'alerts']);
+        },
+        error: (error) => {
+          console.error(error);
+          this.alertStore.addAlert({
+            message: error.error.message,
+            type: 'error',
+          });
+          this.waiting = false;
+          this.router.navigate(['/disasters', disasterId, 'alerts']);
+        },
+      });
   }
 }
