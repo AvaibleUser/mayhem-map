@@ -6,7 +6,6 @@
 
     <input
       type="file"
-      [formControlName]="_config.key"
       [accept]="_config.accept || null"
       class="file-input input-bordered w-full"
       [ngClass]="{
@@ -14,7 +13,7 @@
         'file-input-sm': s === 'sm',
         'file-input-md': s === 'md',
         'file-input-lg': s === 'lg',
-        'file-input-xl': s === 'xl'
+        'file-input-xl': s === 'xl',
       }"
       [class.input-error]="invalid"
       (change)="changeFile($event)"
@@ -28,12 +27,19 @@
       >
         {{ +_config.key + 1 }}.
       </span>
+      @let s = size();
 
       <input
         type="file"
-        [formControlName]="_config.key"
         [accept]="_config.accept || null"
         class="file-input input-bordered w-full"
+        [ngClass]="{
+          'file-input-xs': s === 'xs',
+          'file-input-sm': s === 'sm',
+          'file-input-md': s === 'md',
+          'file-input-lg': s === 'lg',
+          'file-input-xl': s === 'xl',
+        }"
         [class.input-error]="invalid"
         (change)="changeFile($event)"
       />

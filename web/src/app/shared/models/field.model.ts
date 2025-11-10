@@ -85,7 +85,6 @@ export interface GeometryFieldConfig extends BaseFieldConfig {
 
 export interface FileFieldConfig extends BaseFieldConfig {
   type: 'file';
-  sourceKey: string;
   accept?: string;
 }
 

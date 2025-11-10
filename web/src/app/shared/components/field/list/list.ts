@@ -7,6 +7,7 @@ import {
   FormGroup,
   ReactiveFormsModule,
 } from '@angular/forms';
+import { Archive } from '@shared/components/field/archive/archive';
 import { Base } from '@shared/components/field/base/base';
 import { Datetime } from '@shared/components/field/datetime/datetime';
 import { Group } from '@shared/components/field/group/group';
@@ -29,6 +30,7 @@ import { LucideAngularModule, Plus, Trash2 } from 'lucide-angular';
     Numeric,
     Datetime,
     Select,
+    Archive,
     forwardRef(() => Group),
   ],
   templateUrl: './list.html',

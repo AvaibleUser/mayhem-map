@@ -108,6 +108,26 @@
             }
           </field-select>
         }
+        @case ('file') {
+          <field-archive
+            [config]="conf"
+            [control]="getControl(item)"
+            [parent]="_parent"
+            [array]="_config.key"
+            [size]="_size"
+            class="contents"
+          >
+            @if (this.min < _control.length) {
+              <button
+                type="button"
+                class="join-item btn btn-soft btn-error border border-white/30"
+                (click)="removeItem(i, _control)"
+              >
+                <i-lucide [img]="Delete" size="16" />
+              </button>
+            }
+          </field-archive>
+        }
         @case ('group') {
           <field-group
             [config]="conf"
@@ -129,7 +149,7 @@
           </field-group>
         }
         @default {
-          <p>Tipo de campo no soportado: {{ _config.type }}</p>
+          <p>Tipo de campo no soportado</p>
         }
       }
     }

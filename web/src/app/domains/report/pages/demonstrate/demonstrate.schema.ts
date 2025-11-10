@@ -7,8 +7,7 @@ export const demonstrateSchema: GroupFieldConfig = {
   fields: [
     { key: 'caption', type: 'text', label: 'Descripción', required: true },
     {
-      key: 'filename',
-      sourceKey: 'file',
+      key: 'file',
       type: 'file',
       label: 'Imagen',
       accept: 'image/*',

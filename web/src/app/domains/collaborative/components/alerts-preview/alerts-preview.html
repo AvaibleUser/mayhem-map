@@ -49,7 +49,7 @@
 
           <div class="flex items-center justify-between text-xs text-base-content/60">
             <div class="flex items-center gap-4">
-              @if (alert.content.geometry) {
+              @if (alert.content.geometry?.type) {
                 <div class="flex items-center gap-1">
                   <i-lucide [img]="MapPin" size="12" />
                   <span>Con ubicación</span>
