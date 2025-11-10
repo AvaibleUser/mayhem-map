@@ -97,19 +97,24 @@
                 }
               </div>
 
-              <div class="flex items-center gap-2">
-                @if (!alert.status.verified) {
-                  <button class="btn btn-xs btn-success btn-soft" (click)="verifyAlert(alert._id)">
-                    <i-lucide [img]="Verify" size="14" />
-                    Verificar
-                  </button>
-                }
+              @if (creator) {
+                <div class="flex items-center gap-2">
+                  @if (!alert.status.verified) {
+                    <button
+                      class="btn btn-xs btn-success btn-soft"
+                      (click)="verifyAlert(alert._id)"
+                    >
+                      <i-lucide [img]="Verify" size="14" />
+                      Verificar
+                    </button>
+                  }
 
-                <button class="btn btn-xs btn-error btn-soft" (click)="removeAlert(alert._id)">
-                  <i-lucide [img]="Delete" size="14" />
-                  Dar de Baja
-                </button>
-              </div>
+                  <button class="btn btn-xs btn-error btn-soft" (click)="removeAlert(alert._id)">
+                    <i-lucide [img]="Delete" size="14" />
+                    Dar de Baja
+                  </button>
+                </div>
+              }
             </div>
 
             <div class="prose prose-sm max-w-none mb-4">

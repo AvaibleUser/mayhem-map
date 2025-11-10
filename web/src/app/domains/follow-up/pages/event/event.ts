@@ -6,6 +6,7 @@ import { Component, effect, inject, input, signal } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { Map } from '@shared/components/map/map';
 import { AlertStore } from '@shared/stores/alert-store';
+import { AuthStore } from '@shared/stores/auth-store';
 import {
   ArrowLeft,
   Calendar,
@@ -54,6 +55,7 @@ const types: Record<EventType, string> = {
   styles: ``,
 })
 export class Event {
+  private readonly authStore = inject(AuthStore);
   private readonly eventApi = inject(FollowUpApi);
   private readonly alertStore = inject(AlertStore);
   private readonly router = inject(Router);
@@ -73,6 +75,7 @@ export class Event {
   readonly waiting = signal(false);
 
   events: EventInfo[] = [];
+  creator = ['ADMIN', 'JOURNALIST'].includes(this.authStore.session.role());
 
   constructor() {
     effect(() => {

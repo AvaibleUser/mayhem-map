@@ -1,5 +1,11 @@
 import { eventController } from "@/controllers/event.controller";
-import { form, id, json } from "@/routes/middleware";
+import {
+  authenticated,
+  form,
+  id,
+  json,
+  rolesAllowed,
+} from "@/routes/middleware";
 import { addEvent } from "@/types/event.model";
 import { addImage, App } from "@/types/util.model";
 import { Hono } from "hono";
@@ -24,17 +30,25 @@ eventsApi.get(
   }
 );
 
-eventsApi.post("/", id({ disasterId: "oid" }), json(addEvent), async (c) => {
-  // const user = c.get("jwtPayload").sub;
-  const user = "68f8624745a7d6b0581e2cae";
-  const { disasterId } = c.req.valid("param");
-  const event = c.req.valid("json");
-  const newEvent = await eventController.add(disasterId, event, user);
-  return c.json(newEvent, 201);
-});
+eventsApi.post(
+  "/",
+  authenticated,
+  rolesAllowed("ADMIN", "JOURNALIST"),
+  id({ disasterId: "oid" }),
+  json(addEvent),
+  async (c) => {
+    const { sub: user } = c.get("jwtPayload");
+    const { disasterId } = c.req.valid("param");
+    const event = c.req.valid("json");
+    const newEvent = await eventController.add(disasterId, event, user);
+    return c.json(newEvent, 201);
+  }
+);
 
 eventsApi.put(
   "/:eventId",
+  authenticated,
+  rolesAllowed("ADMIN", "JOURNALIST"),
   id({ disasterId: "oid", eventId: "oid" }),
   json(addEvent),
   async (c) => {
@@ -47,6 +61,8 @@ eventsApi.put(
 
 eventsApi.patch(
   "/:eventId/images",
+  authenticated,
+  rolesAllowed("ADMIN", "JOURNALIST"),
   id({ disasterId: "oid", eventId: "oid" }),
   form(addImage),
   async (c) => {
@@ -59,6 +75,8 @@ eventsApi.patch(
 
 eventsApi.delete(
   "/:eventId/images/:index",
+  authenticated,
+  rolesAllowed("ADMIN", "JOURNALIST"),
   id({ disasterId: "oid", eventId: "oid", index: "number" }),
   async (c) => {
     const { disasterId, eventId, index } = c.req.valid("param");
@@ -73,6 +91,8 @@ eventsApi.delete(
 
 eventsApi.delete(
   "/:eventId",
+  authenticated,
+  rolesAllowed("ADMIN", "JOURNALIST"),
   id({ disasterId: "oid", eventId: "oid" }),
   async (c) => {
     const { disasterId, eventId } = c.req.valid("param");

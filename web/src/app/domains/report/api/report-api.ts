@@ -58,6 +58,10 @@ export class ReportApi {
     return this.http.put<BaseDisaster>(`${this.api}/disasters/${id}`, disaster);
   }
 
+  finishDisaster(id: string) {
+    return this.http.patch<BaseDisaster>(`${this.api}/disasters/${id}/status`, {});
+  }
+
   addAffectedPeople(id: string, people: AddAffectedPeople) {
     return this.http.post<BaseDisaster>(`${this.api}/disasters/${id}/affected-people`, people);
   }

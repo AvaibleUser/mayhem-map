@@ -1,5 +1,11 @@
 import { alertController } from "@/controllers/alert.controller";
-import { form, id, json } from "@/routes/middleware";
+import {
+  authenticated,
+  form,
+  id,
+  json,
+  rolesAllowed,
+} from "@/routes/middleware";
 import { addAlert } from "@/types/alert.model";
 import { addImage, App } from "@/types/util.model";
 import { Hono } from "hono";
@@ -45,6 +51,8 @@ alertsApi.put(
 
 alertsApi.patch(
   "/:alertId/verify",
+  authenticated,
+  rolesAllowed("ADMIN", "JOURNALIST"),
   id({ disasterId: "oid", alertId: "oid" }),
   async (c) => {
     const { disasterId, alertId } = c.req.valid("param");
@@ -67,6 +75,8 @@ alertsApi.patch(
 
 alertsApi.delete(
   "/:alertId",
+  authenticated,
+  rolesAllowed("ADMIN", "JOURNALIST"),
   id({ disasterId: "oid", alertId: "oid" }),
   async (c) => {
     const { disasterId, alertId } = c.req.valid("param");

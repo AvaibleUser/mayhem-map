@@ -6,6 +6,7 @@ import { Component, effect, inject, input, signal } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { Map } from '@shared/components/map/map';
 import { AlertStore } from '@shared/stores/alert-store';
+import { AuthStore } from '@shared/stores/auth-store';
 import {
   ArrowLeft,
   CircleCheck,
@@ -28,6 +29,7 @@ import {
   styles: ``,
 })
 export class Alert {
+  private readonly authStore = inject(AuthStore);
   private readonly alertApi = inject(CollaborativeApi);
   private readonly alertStore = inject(AlertStore);
   private readonly router = inject(Router);
@@ -48,6 +50,7 @@ export class Alert {
   readonly waiting = signal(false);
 
   alerts: AlertInfo[] = [];
+  creator = ['ADMIN', 'JOURNALIST'].includes(this.authStore.session.role());
 
   constructor() {
     effect(() => {

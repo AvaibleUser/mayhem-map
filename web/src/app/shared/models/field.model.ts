@@ -52,6 +52,7 @@ export interface GroupFieldConfig extends BaseFieldConfig {
 
 export interface TextFieldConfig extends BaseFieldConfig {
   type: 'text';
+  textType?: 'email' | 'password';
   min?: number;
   max?: number;
 }

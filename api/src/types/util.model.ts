@@ -15,7 +15,7 @@ export type Jwt = JWTPayload & {
   sub: string;
   exp: number;
   iat: number;
-  role: Role[];
+  role: Role;
 };
 
 export type App = { Variables: JwtVariables<Jwt> };

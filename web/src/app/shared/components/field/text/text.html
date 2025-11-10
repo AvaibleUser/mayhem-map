@@ -4,35 +4,9 @@
   <field-base [config]="_config" [control]="_control" [parent]="_parent" [formGroup]="_parent">
     @let _size = size();
 
-    <input
-      type="text"
-      [formControlName]="_config.key"
-      [placeholder]="_config.placeholder || ''"
-      [min]="_config.min || null"
-      [max]="_config.max || null"
-      class="input input-bordered w-full"
-      [ngClass]="{
-        'input-xs': _size === 'xs',
-        'input-sm': _size === 'sm',
-        'input-md': _size === 'md',
-        'input-lg': _size === 'lg',
-        'input-xl': _size === 'xl',
-      }"
-      [class.input-error]="invalid"
-    />
-  </field-base>
-} @else {
-  <ng-container [formGroup]="_parent">
-    <div [formArrayName]="_array || null" class="join w-full flex items-stretch">
-      <span
-        class="join-item font-medium text-ctp-blue px-2 flex items-center bg-base-300 border border-white/30"
-      >
-        {{ +_config.key + 1 }}.
-      </span>
-      @let _size = size();
-
+    <div class="join w-full flex items-stretch">
       <input
-        type="text"
+        [type]="showPassword() ? 'text' : _config.textType || 'text'"
         [formControlName]="_config.key"
         [placeholder]="_config.placeholder || ''"
         [min]="_config.min || null"
@@ -47,6 +21,54 @@
         }"
         [class.input-error]="invalid"
       />
+
+      @if (_config.textType === 'password') {
+        <button
+          type="button"
+          class="btn btn-soft btn-xs w-fit h-full join-item"
+          (click)="showPassword.set(!showPassword())"
+        >
+          <i-lucide [img]="showPassword() ? Show : Hide" size="20" />
+        </button>
+      }
+    </div>
+  </field-base>
+} @else {
+  <ng-container [formGroup]="_parent">
+    <div [formArrayName]="_array || null" class="join w-full flex items-stretch">
+      <span
+        class="join-item font-medium text-ctp-blue px-2 flex items-center bg-base-300 border border-white/30 relative"
+      >
+        {{ +_config.key + 1 }}.
+      </span>
+      @let _size = size();
+
+      <input
+        [type]="showPassword() ? 'text' : _config.textType || 'text'"
+        [formControlName]="_config.key"
+        [placeholder]="_config.placeholder || ''"
+        [min]="_config.min || null"
+        [max]="_config.max || null"
+        class="input input-bordered w-full"
+        [ngClass]="{
+          'input-xs': _size === 'xs',
+          'input-sm': _size === 'sm',
+          'input-md': _size === 'md',
+          'input-lg': _size === 'lg',
+          'input-xl': _size === 'xl',
+        }"
+        [class.input-error]="invalid"
+      />
+
+      @if (_config.textType === 'password') {
+        <button
+          type="button"
+          class="btn btn-soft btn-xs w-fit h-full join-item"
+          (click)="showPassword.set(!showPassword())"
+        >
+          <i-lucide [img]="showPassword() ? Show : Hide" size="20" />
+        </button>
+      }
 
       <ng-content></ng-content>
     </div>

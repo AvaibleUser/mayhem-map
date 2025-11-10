@@ -1,0 +1,35 @@
+<div class="min-h-screen flex items-center justify-center bg-ctp-crust">
+  <div class="card w-full max-w-md bg-base-100 shadow-xl p-6">
+    <div class="text-center mb-6">
+      <h1 class="text-3xl font-bold text-primary">Iniciar sesión</h1>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="login()" class="space-y-5">
+      <field-group
+        [config]="loginSchema"
+        [control]="loginForm"
+        [(parent)]="loginForm"
+        [oneColumn]="true"
+      />
+
+      <button
+        type="submit"
+        class="btn btn-block font-semibold mt-8"
+        [class.btn-primary]="!waiting"
+        [class.btn-disabled]="waiting"
+      >
+        @if (waiting) {
+          <span class="loading loading-dots loading-xs"></span>
+        } @else {
+          Iniciar sesión
+        }
+      </button>
+    </form>
+
+    <div class="divider my-6">o</div>
+
+    <a routerLink="/auth/register" class="btn btn-outline btn-primary btn-sm w-full font-semibold">
+      Registrarse
+    </a>
+  </div>
+</div>

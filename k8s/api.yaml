@@ -43,6 +43,11 @@ spec:
                 secretKeyRef:
                   name: ext-secret
                   key: gcp-project-id
+            - name: GCP_CREDENTIALS
+              valueFrom:
+                secretKeyRef:
+                  name: ext-secret
+                  key: gcp-credentials
 
             - name: GCS_BUCKET
               valueFrom:
@@ -54,23 +59,6 @@ spec:
                 secretKeyRef:
                   name: ext-secret
                   key: gcs-endpoint
-            - name: GCS_KEY_FILENAME
-              valueFrom:
-                secretKeyRef:
-                  name: ext-secret
-                  key: gcs-key-filename
-
-            - name: GCV_KEY_FILENAME
-              valueFrom:
-                secretKeyRef:
-                  name: ext-secret
-                  key: gcv-key-filename
-
-            - name: CNL_KEY_FILENAME
-              valueFrom:
-                secretKeyRef:
-                  name: ext-secret
-                  key: cnl-key-filename
 
 ---
 apiVersion: v1

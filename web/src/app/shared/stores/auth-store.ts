@@ -7,11 +7,8 @@ import { LocalStore } from '@shared/stores/local-store';
 export const initialState: Auth = {
   session: {
     token: '',
-    id: 0,
-    username: '',
-    firstname: '',
-    lastname: '',
-    email: '',
+    id: '',
+    name: '',
     role: Roles.VISITOR,
   },
 };
@@ -30,5 +27,5 @@ export const AuthStore = signalStore(
       localStore.saveSession(initialState);
       router.navigate(['/auth']);
     },
-  }))
+  })),
 );

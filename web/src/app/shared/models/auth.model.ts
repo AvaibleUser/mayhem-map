@@ -1,11 +1,8 @@
 export interface Session {
   token: string;
-  id: number;
-  email: string;
-  username: string;
+  id: string;
+  name: string;
   role: Role;
-  firstname: string;
-  lastname: string;
 }
 
 export interface Auth {

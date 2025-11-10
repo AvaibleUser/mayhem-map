@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect } from '@angular/core';
+import { Component, effect, input } from '@angular/core';
 import {
   AbstractControl,
   FormArray,
@@ -30,7 +30,7 @@ import { FieldConfig, GroupFieldConfig } from '@shared/models/field.model';
     Select,
     List,
     Geometry,
-    Archive
+    Archive,
   ],
   templateUrl: './group.html',
   styles: ``,
@@ -39,6 +39,8 @@ export class Group<T extends { [K in keyof T]: AbstractControl<any> }> extends B
   GroupFieldConfig,
   FormGroup<T>
 > {
+  readonly oneColumn = input<boolean>();
+
   private manageControl() {
     const config = this.config();
     const control = this.control() as FormGroup;

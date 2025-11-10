@@ -7,10 +7,18 @@
         </h1>
 
         <div class="flex items-center gap-2">
-          <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id()]">
-            <i-lucide [img]="Edit" size="16" />
-            Editar
-          </a>
+          @if (admin) {
+            <a class="btn btn-sm btn-soft btn-error" (click)="finish()">
+              <i-lucide [img]="End" size="16" />
+              Finalizar
+            </a>
+          }
+          @if (creator) {
+            <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id()]">
+              <i-lucide [img]="Edit" size="16" />
+              Editar
+            </a>
+          }
 
           <span
             class="badge"
@@ -56,24 +64,30 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <report-affected-people [affectedPeople]="disaster.affectedPeople || []" class="contents">
-          <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id(), 'victims']">
-            <i-lucide [img]="AddPeople" size="16" />
-            Agregar personas afectadas
-          </a>
+          @if (creator) {
+            <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id(), 'victims']">
+              <i-lucide [img]="AddPeople" size="16" />
+              Agregar personas afectadas
+            </a>
+          }
         </report-affected-people>
 
         <report-images-carousel [images]="disaster.images" class="contents">
-          <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id(), 'evidence']">
-            <i-lucide [img]="AddImage" size="16" />
-            Agregar imágenes
-          </a>
+          @if (creator) {
+            <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id(), 'evidence']">
+              <i-lucide [img]="AddImage" size="16" />
+              Agregar imágenes
+            </a>
+          }
         </report-images-carousel>
 
         <report-location [location]="disaster.location" class="contents">
-          <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id(), 'location']">
-            <i-lucide [img]="ChangeLocation" size="16" />
-            Cambiar ubicación
-          </a>
+          @if (creator) {
+            <a class="btn btn-sm btn-soft btn-warning" [routerLink]="['/report', id(), 'location']">
+              <i-lucide [img]="ChangeLocation" size="16" />
+              Cambiar ubicación
+            </a>
+          }
         </report-location>
       </div>
 

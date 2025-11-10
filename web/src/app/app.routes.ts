@@ -6,7 +6,7 @@ const data = {
   sidebarItems: [
     { name: 'Desastres', icon: TriangleAlert, path: '/disasters' },
     { name: 'Mapa', icon: Earth, path: '/locations' },
-    { name: 'Reportar', icon: Siren, path: '/report' },
+    { name: 'Reportar', icon: Siren, path: '/report', roles: ['ADMIN', 'JOURNALIST'] },
   ],
 };
 
@@ -16,6 +16,10 @@ const modules: Routes = [
 ];
 
 export const routes: Routes = [
+  {
+    path: 'auth',
+    loadChildren: () => import('./domains/auth/auth.routes').then((m) => m.routes),
+  },
   {
     path: '',
     data: { title: 'Mayhem Map' },

@@ -17,8 +17,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, effect, inject, input } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { AlertStore } from '@shared/stores/alert-store';
+import { AuthStore } from '@shared/stores/auth-store';
 import {
   Calendar,
+  CalendarCheck,
   Flame,
   HandFist,
   HeartHandshake,
@@ -54,18 +56,22 @@ import {
 export class Detailed {
   private readonly disasterApi = inject(ReportApi);
   private readonly alertStore = inject(AlertStore);
+  private readonly authStore = inject(AuthStore);
   private readonly router = inject(Router);
 
   readonly id = input.required<string>();
 
   readonly Calendar = Calendar;
   readonly Help = HeartHandshake;
+  readonly End = CalendarCheck;
   readonly Edit = Pencil;
   readonly AddPeople = UserPlus;
   readonly AddImage = ImagePlus;
   readonly ChangeLocation = MapPinPen;
 
   disaster?: BaseDisaster;
+  admin = ['ADMIN'].includes(this.authStore.session.role());
+  creator = ['ADMIN', 'JOURNALIST'].includes(this.authStore.session.role());
 
   constructor() {
     effect(() => {
@@ -82,6 +88,30 @@ export class Detailed {
           this.router.navigate(['/disasters']);
         },
       });
+    });
+  }
+
+  finish() {
+    this.alertStore.addAlert({
+      message: 'Estas seguro de terminar el desastre?',
+      type: 'error',
+      accept: () => {
+        this.disasterApi.finishDisaster(this.id()).subscribe({
+          next: () => {
+            this.alertStore.addAlert({
+              message: 'Desastre terminado correctamente',
+              type: 'success',
+            });
+          },
+          error: (error: HttpErrorResponse) => {
+            console.error(error);
+            this.alertStore.addAlert({
+              type: 'error',
+              message: 'Error al terminar el desastre',
+            });
+          },
+        });
+      },
     });
   }
 

@@ -24,7 +24,7 @@ export const addSchema: GroupFieldConfig = {
           itemConfig: {
             key: 'media',
             type: 'group',
-            label: '',
+            label: 'Archivo',
             fields: [
               { key: 'file', type: 'file', label: 'Archivo' },
               { key: 'caption', type: 'text', label: 'Descripción' },

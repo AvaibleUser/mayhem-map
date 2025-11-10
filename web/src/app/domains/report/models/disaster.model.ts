@@ -22,6 +22,7 @@ export const subtypes = { ...naturalSubtypes, ...humanSubtypes } as const;
 export type NaturalSubtype = Enum<typeof naturalSubtypes>;
 export type HumanSubtype = Enum<typeof humanSubtypes>;
 export type Subtype = NaturalSubtype | HumanSubtype;
+export type { Type as DisasterType, Subtype as DisasterSubtype };
 
 export interface Location {
   country: string;
